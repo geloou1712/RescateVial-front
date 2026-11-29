@@ -3,7 +3,6 @@ export const permisos = {
     usuarios: ['administrador'],
     'usuario-detalle': ['administrador'],
     'usuario-formulario': ['administrador'],
-    'incidente-formulario': ['ciudadano'],
 };
 
 export function puedeEntrar(pagina, rol) {

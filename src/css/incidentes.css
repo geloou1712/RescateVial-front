@@ -66,8 +66,6 @@ td {
   padding: 14px 16px;
   border-bottom: 1px solid #e1e8eb;
   text-align: left;
-  overflow-wrap: anywhere;
-  max-width: 300px;
 }
 
 th {
