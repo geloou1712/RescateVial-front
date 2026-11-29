@@ -106,4 +106,7 @@ async function iniciarFormulario() {
     }
 }
 
-iniciarFormulario();
+iniciarFormulario().catch(error => {
+    mensaje.textContent = error.message;
+    boton.disabled = true;
+});
