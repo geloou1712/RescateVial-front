@@ -1,51 +1,70 @@
 import './main.js';
-import { obtenerIncidentePorId, eliminarIncidente } from "./datos.js";
+import { obtenerIncidentePorId } from './datos.js';
+import { api } from './api.js';
 
-const detalle = document.querySelector("#detalle-incidente");
-const id = new URLSearchParams(window.location.search).get("id");
+const detalle = document.querySelector('#detalle-incidente');
+const id = new URLSearchParams(window.location.search).get('id');
 
-async function mostrarDetalle() {
-    const incidente = await obtenerIncidentePorId(id);
-    if (!incidente) {
-        detalle.textContent = "Incidente no encontrado.";
-        return;
-    }
-    const campos = { descripcion: "Descripción", latitud: "Latitud", longitud: "Longitud", prioridad: "Prioridad", estado: "Estado", usuarioId: "ID del usuario", tipoIncidenteId: "ID del tipo de incidente" };
-    const tarjeta = document.createElement("div");
-    tarjeta.className = "detalle";
-    for (const [campo, etiqueta] of Object.entries(campos)) {
-        const linea = document.createElement("p");
-        linea.textContent = `${etiqueta}: ${incidente[campo] ?? "No registrado"}`;
-        tarjeta.appendChild(linea);
-    }
-    const enlace = document.createElement("a");
-    enlace.href = `incidente-formulario.html?id=${encodeURIComponent(incidente.id)}`;
-    enlace.textContent = "Editar incidente";
-    tarjeta.appendChild(enlace);
-    const botonEliminar = document.createElement("button");
-    botonEliminar.type = "button";
-    botonEliminar.className = "boton-eliminar";
-    botonEliminar.textContent = "Eliminar incidente";
-    botonEliminar.addEventListener("click", async () => {
-        if (!window.confirm("¿Eliminar este incidente de este navegador?")) return;
-        botonEliminar.disabled = true;
-        try {
-            const eliminado = await eliminarIncidente(incidente.id);
-            if (!eliminado) {
-                detalle.textContent = "Incidente no encontrado.";
-                return;
-            }
-            window.location.href = "incidentes.html?resultado=eliminado";
-        } catch {
-            botonEliminar.disabled = false;
-            error.textContent = "No se pudo eliminar el incidente. Inténtalo de nuevo.";
-        }
-    });
-    tarjeta.appendChild(botonEliminar);
-    const error = document.createElement("p");
-    error.setAttribute("role", "alert");
-    tarjeta.appendChild(error);
-    detalle.appendChild(tarjeta);
+function formatearFecha(valor) {
+    if (!valor) return 'No registrada';
+    const fecha = new Date(valor);
+    if (Number.isNaN(fecha.getTime())) return 'Fecha no disponible';
+    return new Intl.DateTimeFormat('es-MX', {
+        dateStyle: 'medium',
+        timeStyle: 'short',
+        timeZone: 'America/Mexico_City',
+    }).format(fecha);
 }
 
-mostrarDetalle().catch(() => { detalle.textContent = "No se pudo cargar el incidente."; });
+async function mostrarDetalle() {
+    if (!id || !/^[1-9]\d*$/.test(id)) {
+        detalle.textContent = 'El identificador del reporte no es válido.';
+        return;
+    }
+
+    detalle.textContent = 'Cargando reporte...';
+    const incidente = await obtenerIncidentePorId(id);
+    if (!incidente) {
+        detalle.textContent = 'Incidente no encontrado.';
+        return;
+    }
+
+    let nombreTipo = 'Tipo no disponible';
+    let avisoTipo = '';
+    try {
+        const tipos = await api.get('/api/tipos-incidente');
+        const tipo = tipos.find(tipo => String(tipo.id) === String(incidente.tipoIncidenteId));
+        nombreTipo = tipo?.nombre ?? 'Tipo no disponible en el catálogo activo';
+    } catch {
+        avisoTipo = 'No se pudo consultar el nombre del tipo de incidente.';
+    }
+
+    const campos = [
+        ['Folio', incidente.id],
+        ['Descripción', incidente.descripcion],
+        ['Tipo de incidente', nombreTipo],
+        ['Fecha del reporte (Ciudad de México)', formatearFecha(incidente.fechaHoraReporte)],
+        ['Latitud', incidente.latitud],
+        ['Longitud', incidente.longitud],
+        ['Prioridad', incidente.prioridad ?? 'Sin prioridad'],
+        ['Estado', incidente.estado],
+    ];
+    const tarjeta = document.createElement('div');
+    tarjeta.className = 'detalle';
+    for (const [etiqueta, valor] of campos) {
+        const linea = document.createElement('p');
+        linea.textContent = `${etiqueta}: ${valor ?? 'No registrado'}`;
+        tarjeta.appendChild(linea);
+    }
+    if (avisoTipo) {
+        const aviso = document.createElement('p');
+        aviso.setAttribute('role', 'status');
+        aviso.textContent = avisoTipo;
+        tarjeta.appendChild(aviso);
+    }
+    detalle.replaceChildren(tarjeta);
+}
+
+mostrarDetalle().catch(error => {
+    detalle.textContent = error.message;
+});
