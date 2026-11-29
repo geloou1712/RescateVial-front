@@ -25,7 +25,7 @@ function entorno({ usuario, ruta = 'home.html', fetch = async () => respuesta(20
         return elementos.get(id);
     }
     const enlaces = ['home.html', 'incidentes.html', 'unidades.html', 'usuarios.html',
-        'usuario-detalle.html?id=1', 'usuario-formulario.html?id=1', 'https://otro.example/usuarios.html']
+        'usuario-detalle.html?id=1', 'usuario-formulario.html?id=1', 'incidente-formulario.html', 'https://otro.example/usuarios.html']
         .map(href => ({ href, eliminado: false, getAttribute() { return href; }, remove() { this.eliminado = true; } }));
     const formulario = elemento('#form-login');
     formulario.querySelector = () => elemento('boton');
@@ -95,8 +95,22 @@ test('las tres páginas de usuarios exigen administrador', async () => {
         assert.equal(puedeEntrar(pagina, 'administrador'), true);
         for (const rol of ['ciudadano', 'operador', undefined]) assert.equal(puedeEntrar(pagina, rol), false);
     }
-    for (const pagina of ['home', 'incidentes', 'incidente-detalle', 'incidente-formulario', 'unidades', 'unidad-detalle', 'unidad-formulario']) {
-        for (const rol of ['ciudadano', 'operador', 'administrador']) assert.equal(puedeEntrar(pagina, rol), true);
+    for (const pagina of [
+        'home',
+        'incidentes',
+        'incidente-detalle',
+        'unidades',
+        'unidad-detalle',
+        'unidad-formulario'
+    ]) {
+        for (const rol of ['ciudadano', 'operador', 'administrador']) {
+            assert.equal(puedeEntrar(pagina, rol), true);
+        }
+    }
+  assert.equal(puedeEntrar('incidente-formulario', 'ciudadano'), true);
+
+    for (const rol of ['operador', 'administrador', undefined]) {
+        assert.equal(puedeEntrar('incidente-formulario', rol), false);
     }
 });
 
@@ -126,7 +140,7 @@ test('los enlaces y las tarjetas de usuarios se ocultan según el rol', async ()
         assert.equal(e.enlaces[3].eliminado, usuario === ciudadano);
         assert.equal(e.enlaces[4].eliminado, usuario === ciudadano);
         assert.equal(e.enlaces[5].eliminado, usuario === ciudadano);
-        assert.equal(e.enlaces[6].eliminado, false);
+        assert.equal(e.enlaces.find(enlace => enlace.href === 'https://otro.example/usuarios.html').eliminado, false);
         assert.equal(e.enlaces[1].eliminado, false);
         e.elemento('#cerrar-sesion').click({ preventDefault() {} });
         assert.equal(e.storage.has('sesion'), false);
@@ -241,4 +255,21 @@ test('cada página interna carga su módulo y protege su código primero', async
         assert.ok(login.includes(`value="${rol}"`));
         assert.equal(registro.includes(`value="${rol}"`), rol !== 'administrador');
     }
+});
+
+
+test('el formulario de reportes bloquea la URL directa y oculta su enlace a otros roles', async () => {
+    for (const rol of ['operador', 'administrador']) {
+        const directo = entorno({ usuario: { ...ciudadano, role: rol }, ruta: 'incidente-formulario.html' });
+        await assert.rejects(directo.importar('main.js'), /Sin permiso/);
+        assert.deepEqual(directo.reemplazos, ['home.html']);
+        assert.equal(directo.sandbox.document.body.hidden, true);
+        const inicio = entorno({ usuario: { ...ciudadano, role: rol } });
+        await inicio.importar('main.js');
+        assert.equal(inicio.enlaces.find(enlace => enlace.href === 'incidente-formulario.html').eliminado, true);
+    }
+    const permitido = entorno({ usuario: ciudadano, ruta: 'incidente-formulario.html' });
+    await permitido.importar('main.js');
+    assert.deepEqual(permitido.reemplazos, []);
+    assert.equal(permitido.enlaces.find(enlace => enlace.href === 'incidente-formulario.html').eliminado, false);
 });
