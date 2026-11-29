@@ -5,8 +5,14 @@ export function mostrarNavegacion(usuario) {
     const contenedorNav = document.querySelector('#site-nav');
     if (!contenedorNav) return;
     contenedorNav.innerHTML = navegacionHtml;
+    const enlaceIncidentes = document.querySelector(
+        '.main-nav a[data-seccion="incidentes"]'
+    );
+
     if (usuario.role === 'ciudadano') {
-        document.querySelector('.main-nav a[data-seccion="incidentes"]').textContent = 'Mis reportes';
+        enlaceIncidentes.textContent = 'Mis reportes';
+    } else if (usuario.role === 'operador') {
+        enlaceIncidentes.textContent = 'Pendientes';
     }
     document.querySelector('#nombre-usuario').textContent = usuario.name;
     document.querySelector('#avatar-usuario').textContent = usuario.name.trim().split(/\s+/)

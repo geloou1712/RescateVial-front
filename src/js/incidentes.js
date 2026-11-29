@@ -1,12 +1,24 @@
 import './main.js';
-import { obtenerIncidentes } from "./datos.js";
+import {
+    obtenerIncidentes,
+    obtenerIncidentesPendientes
+} from './datos.js';
 import { obtenerUsuario } from './sesion.js';
 
-const esCiudadano = obtenerUsuario()?.role === 'ciudadano';
+const rol = obtenerUsuario()?.role;
+const esCiudadano = rol === 'ciudadano';
+const esOperador = rol === 'operador';
+
 if (esCiudadano) {
     document.title = 'RescateVial | Mis reportes';
     document.querySelector('h1').textContent = 'Mis reportes';
-    document.querySelector('#descripcion-lista').textContent = 'Consulta tus reportes y su estado de atención.';
+    document.querySelector('#descripcion-lista').textContent =
+        'Consulta tus reportes y su estado de atención.';
+} else if (esOperador) {
+    document.title = 'RescateVial | Incidentes pendientes';
+    document.querySelector('h1').textContent = 'Incidentes pendientes';
+    document.querySelector('#descripcion-lista').textContent =
+        'Revisa los reportes pendientes para coordinar su atención.';
 }
 
 const lista = document.querySelector("#lista-incidentes");
@@ -22,9 +34,17 @@ async function mostrarIncidentes() {
     mensaje.textContent = 'Cargando reportes...';
     mensaje.hidden = false;
     lista.setAttribute('aria-busy', 'true');
-    const incidentes = await obtenerIncidentes();
+        const incidentes = esOperador
+        ? await obtenerIncidentesPendientes()
+        : await obtenerIncidentes();
     lista.replaceChildren();
-    mensaje.textContent = esCiudadano ? 'Todavía no has registrado reportes.' : 'No hay incidentes registrados.';
+        if (esCiudadano) {
+        mensaje.textContent = 'Todavía no has registrado reportes.';
+    } else if (esOperador) {
+        mensaje.textContent = 'No hay incidentes pendientes de revisión.';
+    } else {
+        mensaje.textContent = 'No hay incidentes registrados.';
+    }
     mensaje.hidden = incidentes.length !== 0;
     for (const incidente of incidentes) {
         const fila = document.createElement("tr");

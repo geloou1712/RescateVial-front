@@ -9,6 +9,19 @@ if (obtenerUsuario()?.role === 'ciudadano') {
     acceso.href = 'incidente-formulario.html';
     document.querySelector('#titulo-tarjeta-incidentes').textContent = 'Mis reportes';
     document.querySelector('#descripcion-tarjeta-incidentes').textContent = 'Consulta los incidentes que has reportado y su seguimiento.';
+} else if (obtenerUsuario()?.role === 'operador') {
+    document.querySelector('#descripcion-inicio').textContent =
+        'Revisa los incidentes pendientes y coordina su atención.';
+
+    const acceso = document.querySelector('#acceso-principal');
+    acceso.textContent = 'Revisar pendientes';
+    acceso.href = 'incidentes.html';
+
+    document.querySelector('#titulo-tarjeta-incidentes').textContent =
+        'Incidentes pendientes';
+
+    document.querySelector('#descripcion-tarjeta-incidentes').textContent =
+        'Consulta los reportes que esperan revisión y abre su detalle.';
 }
 
 const mensaje = document.querySelector('#mensaje-home');

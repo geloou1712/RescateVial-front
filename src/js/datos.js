@@ -107,6 +107,9 @@ export async function actualizarUnidad(id, datos) {
 export async function obtenerIncidentes() {
     return api.get('/api/incidentes');
 }
+export async function obtenerIncidentesPendientes() {
+    return api.get('/api/incidentes/pendientes');
+}
 
 export async function obtenerIncidentePorId(id) {
     return api.get(`/api/incidentes/${encodeURIComponent(id)}`);
