@@ -273,3 +273,33 @@ test('el formulario de reportes bloquea la URL directa y oculta su enlace a otro
     assert.deepEqual(permitido.reemplazos, []);
     assert.equal(permitido.enlaces.find(enlace => enlace.href === 'incidente-formulario.html').eliminado, false);
 });
+test('la consulta de pendientes usa la API y envía el token', async () => {
+    const e = entorno({
+        usuario: { name: 'Operador de prueba', role: 'operador' },
+        fetch: async () => respuesta(200, []),
+    });
+
+    const { obtenerIncidentesPendientes } = await e.importar('datos.js');
+    const pendientes = await obtenerIncidentesPendientes();
+
+    assert.equal(pendientes.length, 0);
+    assert.equal(e.llamadas.length, 1);
+
+    const [url, opciones] = e.llamadas[0];
+    assert.equal(url, 'https://api.example.test/api/incidentes/pendientes');
+    assert.equal(opciones.method, 'GET');
+    assert.equal(opciones.headers.Authorization, 'Bearer token-prueba');
+});
+
+test('el menú identifica la vista de incidentes según el rol', async () => {
+    for (const [rol, texto] of [
+        ['ciudadano', 'Mis reportes'],
+        ['operador', 'Pendientes'],
+    ]) {
+        const e = entorno({ usuario: { name: 'Usuario de prueba', role: rol } });
+        await e.importar('main.js');
+
+        const enlace = e.elemento('.main-nav a[data-seccion="incidentes"]');
+        assert.equal(enlace.textContent, texto);
+    }
+});
