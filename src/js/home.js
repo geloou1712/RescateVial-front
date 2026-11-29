@@ -1,15 +1,5 @@
 import './main.js';
 import { api } from './api.js';
-import { obtenerUsuario } from './sesion.js';
-
-if (obtenerUsuario()?.role === 'ciudadano') {
-    document.querySelector('#descripcion-inicio').textContent = 'Reporta un incidente vial y consulta el avance de tus reportes.';
-    const acceso = document.querySelector('#acceso-principal');
-    acceso.textContent = 'Reportar incidente';
-    acceso.href = 'incidente-formulario.html';
-    document.querySelector('#titulo-tarjeta-incidentes').textContent = 'Mis reportes';
-    document.querySelector('#descripcion-tarjeta-incidentes').textContent = 'Consulta los incidentes que has reportado y su seguimiento.';
-}
 
 const mensaje = document.querySelector('#mensaje-home');
 
