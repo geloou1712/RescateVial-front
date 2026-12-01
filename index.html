@@ -3,85 +3,133 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RescateVial | Inicio</title>
+  <title>RescateVial | Asistencia y Coordinación Vial</title>
   <link rel="stylesheet" href="src/css/styles.css">
 </head>
-<body class="landing-shell">
-  <header class="landing-topbar">
-    <a class="topbar-brand" href="index.html">
-      <img src="src/img/rescatevial-logo.png" alt="Logo de RescateVial">
-      <span class="topbar-brand-text">
-        <strong>RescateVial</strong>
-        <small>Atención rápida. Apoyo en el camino.</small>
-      </span>
-    </a>
+<body class="cover-page">
+  <header class="cover-header">
+    <div class="cover-header-inner">
+      <a class="cover-brand" href="index.html">
+        <img src="src/img/rescatevial-logo.png" alt="Logo de RescateVial">
+        <span>RescateVial</span>
+      </a>
 
-    <div class="landing-actions">
-      <a class="btn btn-secondary btn-pill btn-sm" href="registro.html">Crear cuenta</a>
-      <a class="btn btn-primary btn-pill btn-sm" href="login.html">Iniciar sesión</a>
+      <nav class="cover-nav" aria-label="Secciones de portada">
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#perfiles">Perfiles</a>
+      </nav>
+
+      <div class="cover-header-actions">
+        <a class="cover-text-link" href="registro.html">Crear cuenta</a>
+        <a class="btn btn-navy btn-sm" href="login.html">Entrar</a>
+      </div>
     </div>
   </header>
 
-  <main class="landing-hero">
-    <section class="landing-copy">
-      <span class="topbar-status-chip">
-        <span class="topbar-status-dot" aria-hidden="true"></span>
-        Centro de Coordinación Vial
-      </span>
-      <h1>Atención rápida. Apoyo en el camino.</h1>
-      <p>
-        Plataforma para registrar y consultar incidentes viales, coordinar
-        unidades de asistencia y dar seguimiento en tiempo real a cada reporte.
-      </p>
-      <div class="landing-cta-row">
-        <a class="btn btn-accent btn-pill" href="login.html">Iniciar sesión</a>
-        <a class="btn btn-secondary btn-pill" href="registro.html">Crear una cuenta</a>
+  <main>
+    <section class="cover-hero">
+      <div class="cover-hero-content">
+        <div class="cover-hero-inner">
+          <p class="cover-kicker">Asistencia vial en carretera</p>
+          <h1>Auxilio vial coordinado en el momento que más importa.</h1>
+          <p class="cover-lead">
+            Plataforma para reportar percances con ubicación GPS, asignar
+            unidades de emergencia cercanas y consultar cada atención de
+            principio a fin.
+          </p>
+
+          <div class="cover-cta-group">
+            <a class="btn btn-accent cover-cta-btn" href="login.html">
+              <span>Iniciar sesión</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a class="btn btn-secondary cover-cta-btn" href="registro.html">Crear una cuenta</a>
+          </div>
+
+          <div class="cover-capabilities">
+            <div class="cover-capability">
+              <strong>Ubicación GPS</strong>
+              <span>Coordenadas exactas de cada percance reportado en ruta.</span>
+            </div>
+            <div class="cover-capability">
+              <strong>Despacho directo</strong>
+              <span>Coordinación de ambulancias, grúas y protección civil.</span>
+            </div>
+            <div class="cover-capability">
+              <strong>Seguimiento claro</strong>
+              <span>Estado actualizado del incidente hasta su cierre.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cover-hero-media">
+        <img
+          src="src/img/portada-asistencia.jpg"
+          alt="Unidad de asistencia vial atendiendo un vehículo en autopista al anochecer"
+        >
+        <div class="cover-media-caption">
+          <span>RescateVial · Red de Auxilio en Ruta</span>
+          <span>Operación continua 24/7</span>
+        </div>
       </div>
     </section>
 
-    <section class="landing-card-panel" aria-label="Servicios de RescateVial">
-      <div class="landing-card-head">
-        <span class="landing-logo-badge">
-          <img src="src/img/rescatevial-logo.png" alt="">
-        </span>
-        <div>
-          <h2>¿Qué puedes hacer?</h2>
-          <p>Herramientas clave para ciudadanos y operadores</p>
-        </div>
-      </div>
-
-      <div class="auth-hero-features">
-        <div class="auth-feature-item">
-          <span class="auth-feature-icon is-orange" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          </span>
-          <div>
-            <strong>Registrar incidentes viales</strong>
-            <span>Envía ubicación GPS y descripción del siniestro en segundos.</span>
-          </div>
+    <section class="cover-workflow" id="como-funciona">
+      <div class="cover-container">
+        <div class="cover-section-head is-inverse">
+          <p class="cover-kicker is-inverse">Flujo de atención</p>
+          <h2>Tres pasos desde el reporte hasta el auxilio</h2>
         </div>
 
-        <div class="auth-feature-item">
-          <span class="auth-feature-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-          </span>
-          <div>
-            <strong>Consultar reportes</strong>
-            <span>Revisa prioridad, estado de atención y ficha completa.</span>
-          </div>
-        </div>
+        <div class="cover-steps-grid">
+          <article class="cover-step">
+            <span class="cover-step-num is-orange">01</span>
+            <h3>Registra el incidente</h3>
+            <p>
+              Describe lo ocurrido, selecciona el tipo de percance y envía las
+              coordenadas exactas desde tu dispositivo.
+            </p>
+          </article>
 
-        <div class="auth-feature-item">
-          <span class="auth-feature-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="5" width="15" height="11" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="18.5" cy="18.5" r="2"/></svg>
-          </span>
-          <div>
-            <strong>Coordinar unidades de asistencia</strong>
-            <span>Seguimiento a ambulancias, grúas y protección civil.</span>
-          </div>
+          <article class="cover-step">
+            <span class="cover-step-num is-teal">02</span>
+            <h3>Coordina la unidad</h3>
+            <p>
+              El equipo operador revisa los reportes pendientes, evalúa la
+              prioridad y asigna la unidad disponible adecuada.
+            </p>
+          </article>
+
+          <article class="cover-step">
+            <span class="cover-step-num">03</span>
+            <h3>Sigue la atención</h3>
+            <p>
+              Consulta el detalle del incidente, el estatus operativo y la
+              resolución completa sin llamadas innecesarias.
+            </p>
+          </article>
         </div>
       </div>
     </section>
+
   </main>
+
+  <footer class="cover-footer">
+    <div class="cover-container cover-footer-inner">
+      <div class="cover-footer-brand">
+        <img src="src/img/rescatevial-logo.png" alt="">
+        <div>
+          <strong>RescateVial</strong>
+          <span>Atención rápida. Apoyo en el camino.</span>
+        </div>
+      </div>
+
+      <div class="cover-footer-links">
+        <a href="login.html">Iniciar sesión</a>
+        <a href="registro.html">Crear cuenta</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
