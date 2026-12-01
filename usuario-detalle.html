@@ -4,17 +4,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>RescateVial | Detalle de usuario</title>
-  <link rel="stylesheet" href="./src/css/usuario-detalle.css">
+  <link rel="stylesheet" href="src/css/styles.css">
 </head>
 <body data-seccion="usuarios">
   <div id="site-nav"></div>
 
-  <main>
-    <h1>Detalle de usuario</h1>
-    <a href="usuarios.html">Volver a la lista de usuarios</a>
-    <div id="detalle-usuario"></div>
+  <main class="main-workspace">
+    <header class="page-header">
+      <div class="page-header-text">
+        <h1 class="page-title">Detalle de usuario</h1>
+        <p class="page-subtitle">Información registrada de la cuenta seleccionada</p>
+      </div>
+      <a class="btn btn-secondary btn-pill" href="usuarios.html">Volver a la lista de usuarios</a>
+    </header>
+
+    <section class="card">
+      <div id="detalle-usuario"></div>
+    </section>
   </main>
 
-  <script type="module" src="./src/js/usuario-detalle.js"></script>
+  <script type="module" src="src/js/usuario-detalle.js"></script>
 </body>
 </html>

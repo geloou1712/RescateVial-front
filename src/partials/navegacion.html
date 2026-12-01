@@ -1,18 +1,68 @@
-<header class="site-header">
-  <a class="brand" href="home.html" aria-label="RescateVial, ir al inicio">
-    <img src="src/img/rescatevial-logo.png" alt="">
-    <span class="brand-text">
-      <strong>RescateVial</strong>
-      <small>Atención rápida. Apoyo en el camino.</small>
-    </span>
-  </a>
+<input type="checkbox" id="menu-toggle" class="menu-toggle-input" aria-hidden="true">
 
-  <nav class="main-nav" aria-label="Navegación principal">
-    <a href="home.html" data-seccion="home">Inicio</a>
-    <a href="incidentes.html" data-seccion="incidentes">Incidentes</a>
-    <a href="unidades.html" data-seccion="unidades">Unidades</a>
-    <a href="usuarios.html" data-seccion="usuarios">Usuarios</a>
-    <span class="usuario-actual"><span class="avatar" id="avatar-usuario" aria-hidden="true"></span><span id="nombre-usuario"></span></span>
-    <a href="login.html" id="cerrar-sesion">Cerrar sesión</a>
-  </nav>
+<header class="topbar">
+  <div class="topbar-left">
+    <label for="menu-toggle" class="icon-btn hamburger-btn" aria-label="Abrir menú" title="Menú">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </label>
+    <a class="topbar-brand" href="home.html" aria-label="RescateVial, ir al inicio">
+      <img src="src/img/rescatevial-logo.png" alt="">
+      <span class="topbar-brand-text">
+        <strong>RescateVial</strong>
+        <small>Centro de Coordinación Vial</small>
+      </span>
+    </a>
+  </div>
+
+  <div class="topbar-right">
+    <span class="topbar-status-chip">
+      <span class="topbar-status-dot" aria-hidden="true"></span>
+      Cabina activa
+    </span>
+
+    <span class="topbar-divider" aria-hidden="true"></span>
+
+    <span class="usuario-actual">
+      <span class="avatar-circle" id="avatar-usuario" aria-hidden="true"></span>
+      <span class="usuario-nombre" id="nombre-usuario"></span>
+    </span>
+
+    <a class="icon-btn is-logout" href="login.html" id="cerrar-sesion" aria-label="Cerrar sesión" title="Cerrar sesión">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+    </a>
+  </div>
 </header>
+
+<label for="menu-toggle" class="sidebar-backdrop" aria-hidden="true"></label>
+
+<aside class="sidebar">
+  <div>
+    <div class="sidebar-drawer-header">
+      <a class="topbar-brand" href="home.html">
+        <img src="src/img/rescatevial-logo.png" alt="">
+        <span class="topbar-brand-text">
+          <strong>RescateVial</strong>
+        </span>
+      </a>
+      <label for="menu-toggle" class="icon-btn" aria-label="Cerrar menú">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </label>
+    </div>
+
+    <p class="sidebar-section-label">Operaciones</p>
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a class="module-pill" href="home.html" data-seccion="home">Inicio</a>
+      <a class="module-pill" href="incidentes.html" data-seccion="incidentes">Incidentes</a>
+      <a class="module-pill" href="unidades.html" data-seccion="unidades">Unidades</a>
+      <a class="module-pill" href="usuarios.html" data-seccion="usuarios">Usuarios</a>
+    </nav>
+  </div>
+
+  <div class="sidebar-footer">
+    <div class="sidebar-footer-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span>Línea directa 911</span>
+    </div>
+    <p>Despacho continuo 24/7 para emergencias y auxilio en carretera.</p>
+  </div>
+</aside>

@@ -4,47 +4,70 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>RescateVial | Detalle de unidad</title>
-  <link rel="stylesheet" href="src/css/unidad-detalle.css">
+  <link rel="stylesheet" href="src/css/styles.css">
 </head>
 <body data-seccion="unidades">
   <div id="site-nav"></div>
 
-  <main class="contenedor">
-    <h1>Detalle de unidad</h1>
+  <main class="main-workspace">
+    <header class="page-header">
+      <div class="page-header-text">
+        <h1 class="page-title">Detalle de unidad</h1>
+        <p class="page-subtitle">Especificaciones del vehículo y estado operativo</p>
+      </div>
+      <a class="btn btn-secondary btn-pill" href="unidades.html">Volver a unidades</a>
+    </header>
 
-    <p id="mensaje-error" hidden>No se encontró la unidad solicitada.</p>
+    <p id="mensaje-error" class="error-alert" hidden>No se encontró la unidad solicitada.</p>
 
-    <section id="datos-unidad" hidden>
-      <dl>
-        <dt>Código</dt>
-        <dd id="codigo-unidad"></dd>
+    <section class="card" id="datos-unidad" hidden>
+      <dl class="detail-grid">
+        <div class="detail-item">
+          <dt class="detail-label">Código</dt>
+          <dd class="detail-value" id="codigo-unidad"></dd>
+        </div>
 
-        <dt>Tipo de unidad</dt>
-        <dd id="tipo-unidad"></dd>
+        <div class="detail-item">
+          <dt class="detail-label">Tipo de unidad</dt>
+          <dd class="detail-value" id="tipo-unidad"></dd>
+        </div>
 
-        <dt>Placas</dt>
-        <dd id="placas-unidad"></dd>
+        <div class="detail-item">
+          <dt class="detail-label">Placas</dt>
+          <dd class="detail-value" id="placas-unidad"></dd>
+        </div>
 
-        <dt>Marca y modelo</dt>
-        <dd id="marca-modelo"></dd>
+        <div class="detail-item">
+          <dt class="detail-label">Marca y modelo</dt>
+          <dd class="detail-value" id="marca-modelo"></dd>
+        </div>
 
-        <dt>Capacidad</dt>
-        <dd id="capacidad-unidad"></dd>
+        <div class="detail-item">
+          <dt class="detail-label">Capacidad</dt>
+          <dd class="detail-value" id="capacidad-unidad"></dd>
+        </div>
 
-        <dt>Ubicación actual</dt>
-        <dd id="ubicacion-unidad"></dd>
+        <div class="detail-item">
+          <dt class="detail-label">Ubicación actual</dt>
+          <dd class="detail-value" id="ubicacion-unidad"></dd>
+        </div>
 
-        <dt>Disponibilidad</dt>
-        <dd id="disponibilidad-unidad"></dd>
+        <div class="detail-item">
+          <dt class="detail-label">Disponibilidad</dt>
+          <dd class="detail-value" id="disponibilidad-unidad"></dd>
+        </div>
 
-        <dt>Estado</dt>
-        <dd id="estado-unidad"></dd>
+        <div class="detail-item">
+          <dt class="detail-label">Estado</dt>
+          <dd class="detail-value" id="estado-unidad"></dd>
+        </div>
       </dl>
 
-      <a class="boton" id="enlace-editar" href="#">Editar unidad</a>
+      <div class="form-actions">
+        <a class="btn btn-secondary btn-pill" href="unidades.html">Volver a unidades</a>
+        <a class="btn btn-primary btn-pill" id="enlace-editar" href="#">Editar unidad</a>
+      </div>
     </section>
-
-    <a href="unidades.html">Volver a unidades</a>
   </main>
 
   <script type="module" src="src/js/unidad-detalle.js"></script>

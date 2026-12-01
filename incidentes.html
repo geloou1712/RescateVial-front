@@ -4,23 +4,39 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>RescateVial | Incidentes</title>
-  <link rel="stylesheet" href="src/css/incidentes.css">
+  <link rel="stylesheet" href="src/css/styles.css">
 </head>
 <body data-seccion="incidentes">
   <div id="site-nav"></div>
-  <main class="contenedor">
-    <h1>Incidentes</h1>
-    <p id="descripcion-lista">Consulta los reportes registrados y su estado.</p>
-    <a class="boton" href="incidente-formulario.html">Reportar incidente</a>
-    <p id="mensaje-accion" role="status" hidden></p>
-    <p id="mensaje-vacio" role="status" hidden>No hay incidentes registrados.</p>
-    <div class="tabla-contenedor">
-      <table>
-        <thead><tr><th>Descripción</th><th>Ubicación</th><th>Prioridad</th><th>Estado</th><th>Detalle</th></tr></thead>
+
+  <main class="main-workspace">
+    <header class="page-header">
+      <div class="page-header-text">
+        <h1 class="page-title">Incidentes</h1>
+        <p id="descripcion-lista" class="page-subtitle">Consulta los reportes registrados y su estado.</p>
+      </div>
+      <a class="btn btn-accent btn-pill" href="incidente-formulario.html">Reportar incidente</a>
+    </header>
+
+    <p id="mensaje-accion" class="status-alert" role="status" hidden></p>
+    <p id="mensaje-vacio" class="status-alert" role="status" hidden>No hay incidentes registrados.</p>
+
+    <section class="table-minimal-card" aria-label="Lista de incidentes">
+      <table class="table-minimal tabla-incidentes">
+        <thead>
+          <tr>
+            <th>Descripción</th>
+            <th>Ubicación</th>
+            <th>Prioridad</th>
+            <th>Estado</th>
+            <th>Detalle</th>
+          </tr>
+        </thead>
         <tbody id="lista-incidentes"></tbody>
       </table>
-    </div>
+    </section>
   </main>
+
   <script type="module" src="src/js/incidentes.js"></script>
 </body>
 </html>

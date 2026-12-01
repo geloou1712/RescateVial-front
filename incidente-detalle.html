@@ -4,15 +4,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>RescateVial | Detalle de incidente</title>
-  <link rel="stylesheet" href="src/css/incidente-detalle.css">
+  <link rel="stylesheet" href="src/css/styles.css">
 </head>
 <body data-seccion="incidentes">
   <div id="site-nav"></div>
-  <main class="contenedor">
-    <h1>Detalle del incidente</h1>
-    <div id="detalle-incidente" role="status"></div>
-    <a href="incidentes.html">Volver a incidentes</a>
+
+  <main class="main-workspace">
+    <header class="page-header">
+      <div class="page-header-text">
+        <h1 class="page-title">Detalle del incidente</h1>
+        <p class="page-subtitle">Información registrada del reporte vial</p>
+      </div>
+      <a class="btn btn-secondary btn-pill" href="incidentes.html">Volver a incidentes</a>
+    </header>
+
+    <section class="card">
+      <div id="detalle-incidente" role="status"></div>
+    </section>
   </main>
+
   <script type="module" src="src/js/incidente-detalle.js"></script>
 </body>
 </html>
