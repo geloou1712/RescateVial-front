@@ -4,65 +4,101 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>RescateVial | Inicio</title>
-  <link rel="stylesheet" href="src/css/home.css">
+  <link rel="stylesheet" href="src/css/styles.css">
 </head>
 <body data-seccion="home">
   <div id="site-nav"></div>
 
-  <main class="contenedor">
-    <section class="bienvenida">
-      <div class="bienvenida-texto">
-        <p class="etiqueta">CENTRO DE COORDINACIÓN VIAL</p>
+  <main class="main-workspace">
+    <section class="hero-banner">
+      <div class="hero-banner-copy">
+        <span class="hero-banner-kicker">CENTRO DE COORDINACIÓN VIAL</span>
         <h1>Hola, <span id="saludo-nombre"></span></h1>
-        <p id="mensaje-home" role="status" hidden></p>
+        <p id="mensaje-home" class="error-alert" role="status" hidden></p>
         <p id="descripcion-inicio">
           Consulta los reportes y encuentra rápidamente las herramientas
           para coordinar la asistencia.
         </p>
-        <a id="acceso-principal" class="boton-principal" href="incidentes.html">
+        <a id="acceso-principal" class="btn btn-accent btn-pill" href="incidentes.html">
           Consultar incidentes
         </a>
       </div>
 
-      <div class="bienvenida-marca">
-        <img src="src/img/rescatevial-logo.png" alt="">
-        <p>Atención rápida.<br>Apoyo en el camino.</p>
+      <div class="hero-banner-mark">
+        <span class="hero-banner-mark-circle">
+          <img src="src/img/rescatevial-logo.png" alt="">
+        </span>
+        <span>Atención rápida.<br>Apoyo en el camino.</span>
       </div>
     </section>
 
-    <section class="accesos">
-      <div class="accesos-encabezado">
-        <div>
-          <p class="etiqueta">HERRAMIENTAS</p>
-          <h2>Módulos de trabajo</h2>
+    <div class="dashboard-split">
+      <section aria-label="Módulos de trabajo">
+        <div class="page-header">
+          <div class="page-header-text">
+            <h2 class="page-title">Módulos de trabajo</h2>
+            <p class="page-subtitle">Selecciona un módulo para continuar</p>
+          </div>
         </div>
-        <p>Selecciona un módulo para continuar.</p>
-      </div>
 
-      <div class="tarjetas">
-        <a class="tarjeta tarjeta-incidentes" href="incidentes.html">
-          <h3 id="titulo-tarjeta-incidentes">Incidentes</h3>
-          <p id="descripcion-tarjeta-incidentes">Consulta los reportes registrados y revisa su seguimiento.</p>
-          <span class="tarjeta-accion">Abrir módulo <span aria-hidden="true">→</span></span>
-        </a>
+        <div class="module-cards-grid">
+          <a class="module-card" href="incidentes.html">
+            <h3 id="titulo-tarjeta-incidentes">Incidentes</h3>
+            <p id="descripcion-tarjeta-incidentes">Consulta los reportes registrados y revisa su seguimiento.</p>
+            <span class="module-card-action">Abrir módulo <span aria-hidden="true">→</span></span>
+          </a>
 
-        <a class="tarjeta tarjeta-unidades" href="unidades.html">
-          <h3>Unidades</h3>
-          <p>Consulta las unidades de asistencia y su disponibilidad.</p>
-          <span class="tarjeta-accion">Abrir módulo <span aria-hidden="true">→</span></span>
-        </a>
+          <a class="module-card is-orange" href="unidades.html">
+            <h3>Unidades</h3>
+            <p>Consulta las unidades de asistencia y su disponibilidad.</p>
+            <span class="module-card-action">Abrir módulo <span aria-hidden="true">→</span></span>
+          </a>
 
-        <a class="tarjeta tarjeta-usuarios" href="usuarios.html">
-          <h3>Usuarios</h3>
-          <p>Administra las cuentas que tienen acceso al sistema.</p>
-          <span class="tarjeta-accion">Abrir módulo <span aria-hidden="true">→</span></span>
-        </a>
-      </div>
-    </section>
+          <a class="module-card is-navy" href="usuarios.html">
+            <h3>Usuarios</h3>
+            <p>Administra las cuentas que tienen acceso al sistema.</p>
+            <span class="module-card-action">Abrir módulo <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </section>
 
-    <footer class="home-footer">
-      RescateVial <span aria-hidden="true">·</span> Coordinación de asistencia vial
-    </footer>
+      <section class="card" aria-labelledby="titulo-lineas">
+        <div class="card-header">
+          <h2 class="card-title" id="titulo-lineas">Líneas de emergencia</h2>
+        </div>
+
+        <ul class="services-list">
+          <li class="services-list-item">
+            <span class="service-line-left">
+              <span class="service-num-badge is-sos">911</span>
+              <span>Emergencias Nacionales y C5</span>
+            </span>
+            <span>24/7</span>
+          </li>
+          <li class="services-list-item">
+            <span class="service-line-left">
+              <span class="service-num-badge">074</span>
+              <span>CAPUFE Auxilio Carretero</span>
+            </span>
+            <span>Autopistas</span>
+          </li>
+          <li class="services-list-item">
+            <span class="service-line-left">
+              <span class="service-num-badge">078</span>
+              <span>Ángeles Verdes Asistencia Vial</span>
+            </span>
+            <span>Mecánica / Grúa</span>
+          </li>
+          <li class="services-list-item">
+            <span class="service-line-left">
+              <span class="service-num-badge">065</span>
+              <span>Cruz Roja Mexicana</span>
+            </span>
+            <span>Urgencias Médicas</span>
+          </li>
+        </ul>
+      </section>
+    </div>
   </main>
 
   <script type="module" src="src/js/home.js"></script>

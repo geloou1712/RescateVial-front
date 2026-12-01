@@ -4,60 +4,94 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>RescateVial | Formulario de unidad</title>
-  <link rel="stylesheet" href="src/css/unidad-formulario.css">
+  <link rel="stylesheet" href="src/css/styles.css">
 </head>
 <body data-seccion="unidades">
   <div id="site-nav"></div>
 
-  <main class="contenedor">
-    <h1 id="titulo-formulario">Agregar unidad</h1>
+  <main class="main-workspace">
+    <header class="page-header">
+      <div class="page-header-text">
+        <h1 class="page-title" id="titulo-formulario">Agregar unidad</h1>
+        <p class="page-subtitle">Registra o actualiza los datos de una unidad de asistencia</p>
+      </div>
+      <a class="btn btn-secondary btn-pill" href="unidades.html">Volver a unidades</a>
+    </header>
 
-    <form id="formulario-unidad">
-      <label for="codigo_unidad">Código de unidad</label>
-      <input id="codigo_unidad" name="codigo_unidad" required>
+    <section class="card">
+      <form id="formulario-unidad">
+        <div class="form-row-3col">
+          <div class="form-group">
+            <label class="form-label" for="codigo_unidad">Código de unidad</label>
+            <input class="textbox" id="codigo_unidad" name="codigo_unidad" required>
+          </div>
 
-      <label for="tipo_unidad">Tipo de unidad</label>
-      <select id="tipo_unidad" name="tipo_unidad" required>
-        <option value="">Selecciona un tipo</option>
-        <option value="Ambulancia">Ambulancia</option>
-        <option value="Grúa">Grúa</option>
-        <option value="Protección Civil">Protección Civil</option>
-        <option value="Rescate">Rescate</option>
-      </select>
+          <div class="form-group">
+            <label class="form-label" for="tipo_unidad">Tipo de unidad</label>
+            <select class="selectbox" id="tipo_unidad" name="tipo_unidad" required>
+              <option value="">Selecciona un tipo</option>
+              <option value="Ambulancia">Ambulancia</option>
+              <option value="Grúa">Grúa</option>
+              <option value="Protección Civil">Protección Civil</option>
+              <option value="Rescate">Rescate</option>
+            </select>
+          </div>
 
-      <label for="placas">Placas</label>
-      <input id="placas" name="placas" required>
+          <div class="form-group">
+            <label class="form-label" for="placas">Placas</label>
+            <input class="textbox" id="placas" name="placas" required>
+          </div>
+        </div>
 
-      <label for="marca">Marca</label>
-      <input id="marca" name="marca" required>
+        <div class="form-row-3col">
+          <div class="form-group">
+            <label class="form-label" for="marca">Marca</label>
+            <input class="textbox" id="marca" name="marca" required>
+          </div>
 
-      <label for="modelo">Modelo</label>
-      <input id="modelo" name="modelo" required>
+          <div class="form-group">
+            <label class="form-label" for="modelo">Modelo</label>
+            <input class="textbox" id="modelo" name="modelo" required>
+          </div>
 
-      <label for="capacidad">Capacidad</label>
-      <input id="capacidad" name="capacidad" type="number" min="1" required>
+          <div class="form-group">
+            <label class="form-label" for="capacidad">Capacidad</label>
+            <input class="textbox" id="capacidad" name="capacidad" type="number" min="1" required>
+          </div>
+        </div>
 
-      <label for="ubicacion_actual">Ubicación actual</label>
-      <input id="ubicacion_actual" name="ubicacion_actual" required>
+        <div class="form-row-3col">
+          <div class="form-group">
+            <label class="form-label" for="ubicacion_actual">Ubicación actual</label>
+            <input class="textbox" id="ubicacion_actual" name="ubicacion_actual" required>
+          </div>
 
-      <label for="disponibilidad">Disponibilidad</label>
-      <select id="disponibilidad" name="disponibilidad" required>
-        <option value="">Selecciona disponibilidad</option>
-        <option value="Disponible">Disponible</option>
-        <option value="En servicio">En servicio</option>
-        <option value="En mantenimiento">En mantenimiento</option>
-      </select>
+          <div class="form-group">
+            <label class="form-label" for="disponibilidad">Disponibilidad</label>
+            <select class="selectbox" id="disponibilidad" name="disponibilidad" required>
+              <option value="">Selecciona disponibilidad</option>
+              <option value="Disponible">Disponible</option>
+              <option value="En servicio">En servicio</option>
+              <option value="En mantenimiento">En mantenimiento</option>
+            </select>
+          </div>
 
-      <label for="estado">Estado</label>
-      <select id="estado" name="estado" required>
-        <option value="">Selecciona estado</option>
-        <option value="Activa">Activa</option>
-        <option value="Inactiva">Inactiva</option>
-      </select>
+          <div class="form-group">
+            <label class="form-label" for="estado">Estado</label>
+            <select class="selectbox" id="estado" name="estado" required>
+              <option value="">Selecciona estado</option>
+              <option value="Activa">Activa</option>
+              <option value="Inactiva">Inactiva</option>
+            </select>
+          </div>
+        </div>
 
-      <button class="boton" type="submit">Guardar unidad</button>
-      <a href="unidades.html">Cancelar</a>
-    </form>
+        <div class="form-actions">
+          <a class="btn btn-secondary btn-pill" href="unidades.html">Cancelar</a>
+          <button class="btn btn-primary btn-pill" type="submit">Guardar unidad</button>
+        </div>
+      </form>
+    </section>
   </main>
 
   <script type="module" src="src/js/unidad-formulario.js"></script>

@@ -4,43 +4,83 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>RescateVial | Inicio</title>
-  <link rel="stylesheet" href="./src/css/index.css">
+  <link rel="stylesheet" href="src/css/styles.css">
 </head>
-<body class="portada">
-  <header class="portada-header">
-    <img src="./src/img/rescatevial-logo.png" alt="Logo de RescateVial">
-    <p>RescateVial</p>
+<body class="landing-shell">
+  <header class="landing-topbar">
+    <a class="topbar-brand" href="index.html">
+      <img src="src/img/rescatevial-logo.png" alt="Logo de RescateVial">
+      <span class="topbar-brand-text">
+        <strong>RescateVial</strong>
+        <small>Atención rápida. Apoyo en el camino.</small>
+      </span>
+    </a>
+
+    <div class="landing-actions">
+      <a class="btn btn-secondary btn-pill btn-sm" href="registro.html">Crear cuenta</a>
+      <a class="btn btn-primary btn-pill btn-sm" href="login.html">Iniciar sesión</a>
+    </div>
   </header>
 
-  <main class="portada-main">
-    <section class="portada-presentacion">
-      <img
-        class="portada-logo"
-        src="./src/img/rescatevial-logo.png"
-        alt="Símbolo de RescateVial"
-      >
-
-      <div class="portada-texto">
-        <h1>Bienvenido a RescateVial</h1>
-        <p>
-          Una plataforma para registrar y consultar incidentes viales,
-          coordinar unidades de asistencia y dar seguimiento a cada reporte.
-        </p>
-        <a class="portada-enlace" href="./login.html">Inicia sesión</a>
+  <main class="landing-hero">
+    <section class="landing-copy">
+      <span class="topbar-status-chip">
+        <span class="topbar-status-dot" aria-hidden="true"></span>
+        Centro de Coordinación Vial
+      </span>
+      <h1>Atención rápida. Apoyo en el camino.</h1>
+      <p>
+        Plataforma para registrar y consultar incidentes viales, coordinar
+        unidades de asistencia y dar seguimiento en tiempo real a cada reporte.
+      </p>
+      <div class="landing-cta-row">
+        <a class="btn btn-accent btn-pill" href="login.html">Iniciar sesión</a>
+        <a class="btn btn-secondary btn-pill" href="registro.html">Crear una cuenta</a>
       </div>
     </section>
 
-    <p class="portada-eslogan">
-      Atención rápida. Apoyo en el camino.
-    </p>
+    <section class="landing-card-panel" aria-label="Servicios de RescateVial">
+      <div class="landing-card-head">
+        <span class="landing-logo-badge">
+          <img src="src/img/rescatevial-logo.png" alt="">
+        </span>
+        <div>
+          <h2>¿Qué puedes hacer?</h2>
+          <p>Herramientas clave para ciudadanos y operadores</p>
+        </div>
+      </div>
 
-    <section class="portada-servicios">
-      <h2>¿Qué puedes hacer?</h2>
-      <ul>
-        <li>Registrar incidentes viales</li>
-        <li>Consultar reportes</li>
-        <li>Dar seguimiento a unidades de asistencia</li>
-      </ul>
+      <div class="auth-hero-features">
+        <div class="auth-feature-item">
+          <span class="auth-feature-icon is-orange" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </span>
+          <div>
+            <strong>Registrar incidentes viales</strong>
+            <span>Envía ubicación GPS y descripción del siniestro en segundos.</span>
+          </div>
+        </div>
+
+        <div class="auth-feature-item">
+          <span class="auth-feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </span>
+          <div>
+            <strong>Consultar reportes</strong>
+            <span>Revisa prioridad, estado de atención y ficha completa.</span>
+          </div>
+        </div>
+
+        <div class="auth-feature-item">
+          <span class="auth-feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="5" width="15" height="11" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="18.5" cy="18.5" r="2"/></svg>
+          </span>
+          <div>
+            <strong>Coordinar unidades de asistencia</strong>
+            <span>Seguimiento a ambulancias, grúas y protección civil.</span>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 </body>
