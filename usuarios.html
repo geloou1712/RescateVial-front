@@ -4,17 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>RescateVial | Usuarios</title>
-  <link rel="stylesheet" href="./src/css/usuarios.css">
+  <link rel="stylesheet" href="src/css/styles.css">
 </head>
 <body data-seccion="usuarios">
   <div id="site-nav"></div>
 
-  <main>
-    <h1>Usuarios</h1>
-    <a class="boton" href="usuario-formulario.html">Agregar usuario</a>
+  <main class="main-workspace">
+    <header class="page-header">
+      <div class="page-header-text">
+        <h1 class="page-title">Usuarios</h1>
+        <p class="page-subtitle">Administra las cuentas registradas en el sistema</p>
+      </div>
+      <a class="btn btn-primary btn-pill" href="usuario-formulario.html">Agregar usuario</a>
+    </header>
+
     <ul id="lista-usuarios"></ul>
   </main>
 
-  <script type="module" src="./src/js/usuarios.js"></script>
+  <script type="module" src="src/js/usuarios.js"></script>
 </body>
 </html>

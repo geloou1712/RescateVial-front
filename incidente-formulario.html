@@ -4,28 +4,55 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>RescateVial | Formulario de incidente</title>
-  <link rel="stylesheet" href="src/css/incidente-formulario.css">
+  <link rel="stylesheet" href="src/css/styles.css">
 </head>
 <body data-seccion="incidentes">
   <div id="site-nav"></div>
-  <main class="contenedor">
-    <h1 id="titulo-formulario">Reportar incidente</h1>
-    <p id="mensaje" role="status"></p>
-    <form id="formulario-incidente">
-      <label for="descripcion">Descripción</label>
-      <input id="descripcion" name="descripcion" required>
-      <label for="latitud">Latitud</label>
-      <input id="latitud" name="latitud" type="number" min="-90" max="90" step="any" required>
-      <label for="longitud">Longitud</label>
-      <input id="longitud" name="longitud" type="number" min="-180" max="180" step="any" required>
-      <label for="tipoIncidenteId">Tipo de incidente</label>
-      <select id="tipoIncidenteId" name="tipoIncidenteId" required disabled>
-        <option value="">Cargando tipos de incidente...</option>
-      </select>
-      <button class="boton" type="submit" disabled>Registrar reporte</button>
-      <a href="incidentes.html">Cancelar</a>
-    </form>
+
+  <main class="main-workspace">
+    <header class="page-header">
+      <div class="page-header-text">
+        <h1 class="page-title" id="titulo-formulario">Reportar incidente</h1>
+        <p class="page-subtitle">Completa la ubicación y el tipo de incidente vial</p>
+      </div>
+      <a class="btn btn-secondary btn-pill" href="incidentes.html">Volver a incidentes</a>
+    </header>
+
+    <p id="mensaje" class="status-alert" role="status"></p>
+
+    <section class="card">
+      <form id="formulario-incidente">
+        <div class="form-group">
+          <label class="form-label" for="descripcion">Descripción</label>
+          <input class="textbox" id="descripcion" name="descripcion" placeholder="Describe lo ocurrido" required>
+        </div>
+
+        <div class="form-row-2col">
+          <div class="form-group">
+            <label class="form-label" for="latitud">Latitud</label>
+            <input class="textbox" id="latitud" name="latitud" type="number" min="-90" max="90" step="any" placeholder="Latitud" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="longitud">Longitud</label>
+            <input class="textbox" id="longitud" name="longitud" type="number" min="-180" max="180" step="any" placeholder="Longitud" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="tipoIncidenteId">Tipo de incidente</label>
+          <select class="selectbox" id="tipoIncidenteId" name="tipoIncidenteId" required disabled>
+            <option value="">Cargando tipos de incidente...</option>
+          </select>
+        </div>
+
+        <div class="form-actions">
+          <a class="btn btn-secondary btn-pill" href="incidentes.html">Cancelar</a>
+          <button class="btn btn-accent btn-pill" type="submit" disabled>Registrar reporte</button>
+        </div>
+      </form>
+    </section>
   </main>
+
   <script type="module" src="src/js/incidente-formulario.js"></script>
 </body>
 </html>

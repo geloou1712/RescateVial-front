@@ -4,44 +4,69 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>RescateVial | Formulario de usuario</title>
-  <link rel="stylesheet" href="./src/css/usuario-formulario.css">
+  <link rel="stylesheet" href="src/css/styles.css">
 </head>
 <body data-seccion="usuarios">
   <div id="site-nav"></div>
 
-  <main>
-    <h1>Formulario de usuario</h1>
-    <a href="usuarios.html">Volver a la lista de usuarios</a>
-    <p id="mensaje" role="status"></p>
+  <main class="main-workspace">
+    <header class="page-header">
+      <div class="page-header-text">
+        <h1 class="page-title">Formulario de usuario</h1>
+        <p class="page-subtitle">Registra o actualiza los datos de acceso del usuario</p>
+      </div>
+      <a class="btn btn-secondary btn-pill" href="usuarios.html">Volver a la lista de usuarios</a>
+    </header>
 
-    <form>
-      <label for="nombre">Nombre:</label>
-      <input type="text" id="nombre" name="nombre" required>
+    <p id="mensaje" class="status-alert" role="status"></p>
 
-      <label for="correo">Correo:</label>
-      <input type="email" id="correo" name="correo" required>
+    <section class="card">
+      <form>
+        <div class="form-group">
+          <label class="form-label" for="nombre">Nombre:</label>
+          <input class="textbox" type="text" id="nombre" name="nombre" required>
+        </div>
 
-      <label for="telefono">Teléfono:</label>
-      <input type="tel" id="telefono" name="telefono" required>
+        <div class="form-row-2col">
+          <div class="form-group">
+            <label class="form-label" for="correo">Correo:</label>
+            <input class="textbox" type="email" id="correo" name="correo" required>
+          </div>
 
-      <label for="rol">Rol:</label>
-      <input type="text" id="rol" name="rol" list="roles" required>
-      <datalist id="roles">
-        <option value="CIUDADANO">
-        <option value="OPERADOR">
-        <option value="ADMINISTRADOR">
-      </datalist>
+          <div class="form-group">
+            <label class="form-label" for="telefono">Teléfono:</label>
+            <input class="textbox" type="tel" id="telefono" name="telefono" required>
+          </div>
+        </div>
 
-      <label for="estado">Estado:</label>
-      <input type="text" id="estado" name="estado" list="estados" required>
-      <datalist id="estados">
-        <option value="ACTIVO">
-      </datalist>
+        <div class="form-row-2col">
+          <div class="form-group">
+            <label class="form-label" for="rol">Rol:</label>
+            <input class="textbox" type="text" id="rol" name="rol" list="roles" required>
+            <datalist id="roles">
+              <option value="CIUDADANO">
+              <option value="OPERADOR">
+              <option value="ADMINISTRADOR">
+            </datalist>
+          </div>
 
-      <button type="submit" id="guardar-usuario">Guardar usuario</button>
-    </form>
+          <div class="form-group">
+            <label class="form-label" for="estado">Estado:</label>
+            <input class="textbox" type="text" id="estado" name="estado" list="estados" required>
+            <datalist id="estados">
+              <option value="ACTIVO">
+            </datalist>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <a class="btn btn-secondary btn-pill" href="usuarios.html">Cancelar</a>
+          <button class="btn btn-primary btn-pill" type="submit" id="guardar-usuario">Guardar usuario</button>
+        </div>
+      </form>
+    </section>
   </main>
 
-  <script type="module" src="./src/js/usuario-formulario.js"></script>
+  <script type="module" src="src/js/usuario-formulario.js"></script>
 </body>
 </html>
