@@ -5,23 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>RescateVial | Detalle de incidente</title>
   <link rel="stylesheet" href="src/css/styles.css">
+  <link rel="stylesheet" href="src/css/asignaciones.css">
 </head>
 <body data-seccion="incidentes">
   <div id="site-nav"></div>
 
-  <main class="main-workspace">
+  <main class="main-workspace incidente-workspace">
     <header class="page-header">
       <div class="page-header-text">
         <h1 id="titulo-detalle" class="page-title">Detalle del incidente</h1>
-<p id="descripcion-detalle" class="page-subtitle">Información registrada del reporte vial</p>
+        <p id="descripcion-detalle" class="page-subtitle">Información registrada del reporte vial</p>
       </div>
-     <a id="volver-incidentes" class="btn btn-secondary btn-pill" href="incidentes.html">Volver a incidentes</a>
+      <a id="volver-incidentes" class="btn btn-secondary btn-pill" href="incidentes.html">Volver a incidentes</a>
     </header>
 
     <section class="card">
       <div id="detalle-incidente" role="status"></div>
     </section>
-      <section id="panel-prioridad" hidden aria-labelledby="titulo-prioridad">
+    <section id="panel-prioridad" hidden aria-labelledby="titulo-prioridad">
       <div class="card">
         <h2 id="titulo-prioridad">Prioridad del incidente</h2>
 
@@ -45,6 +46,33 @@
 
           <p id="mensaje-prioridad" class="status-alert" role="status"></p>
         </form>
+      </div>
+    </section>
+    <section id="panel-asignaciones" hidden aria-labelledby="titulo-asignaciones">
+      <div class="card">
+        <div class="card-header asignaciones-cabecera">
+          <h2 id="titulo-asignaciones" class="card-title">Asignaciones del incidente</h2>
+          <button id="actualizar-asignaciones" class="btn btn-secondary btn-pill" type="button">Actualizar</button>
+        </div>
+        <p id="mensaje-asignaciones" class="status-alert" role="status"></p>
+        <div id="lista-asignaciones" class="asignaciones-lista"></div>
+
+        <section id="seleccion-unidades" hidden aria-labelledby="titulo-unidades-disponibles">
+          <h3 id="titulo-unidades-disponibles">Asignar unidades</h3>
+          <p id="aviso-asignacion" class="status-alert" role="status"></p>
+          <form id="formulario-asignaciones">
+            <fieldset id="campos-asignacion" disabled aria-describedby="ayuda-asignaciones">
+              <legend>Unidades disponibles</legend>
+              <div id="unidades-disponibles" class="unidades-opciones"></div>
+            </fieldset>
+            <p id="mensaje-unidades" class="status-alert" role="status"></p>
+            <p id="ayuda-asignaciones">Selecciona una o varias unidades. Cada asignación se guarda por separado.</p>
+            <div class="form-actions">
+              <button id="asignar-unidades" class="btn btn-accent btn-pill" type="submit" disabled>Asignar unidades seleccionadas</button>
+            </div>
+          </form>
+          <div id="resultados-asignaciones" role="status" aria-live="polite"></div>
+        </section>
       </div>
     </section>
   </main>
