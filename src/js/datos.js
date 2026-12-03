@@ -110,6 +110,23 @@ export async function obtenerIncidentes() {
 export async function obtenerIncidentesPendientes() {
     return api.get('/api/incidentes/pendientes');
 }
+export async function obtenerIncidentesEnAtencion() {
+    const incidentes = await obtenerIncidentes();
+
+    return incidentes.filter(
+        incidente => incidente.estado === 'EN_ATENCION'
+    );
+}
+
+export async function obtenerIncidentesCerrados() {
+    const incidentes = await obtenerIncidentes();
+
+    return incidentes.filter(
+        incidente =>
+            incidente.estado === 'FINALIZADO' ||
+            incidente.estado === 'CANCELADO'
+    );
+}
 
 export async function obtenerIncidentePorId(id) {
     return api.get(`/api/incidentes/${encodeURIComponent(id)}`);

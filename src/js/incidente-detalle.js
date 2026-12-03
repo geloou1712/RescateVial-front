@@ -41,9 +41,24 @@ if (rol === 'ciudadano') {
 } else if (rol === 'operador') {
     titulo.textContent = 'Revisión del incidente';
     descripcion.textContent = 'Consulta el reporte para coordinar su atención.';
-    volver.textContent = 'Volver a pendientes';
-}
 
+    const textosRegreso = {
+        pendientes: 'Volver a pendientes',
+        'en-atencion': 'Volver a incidentes en atención',
+        historial: 'Volver al historial'
+    };
+
+    const vistaSolicitada = new URLSearchParams(
+        window.location.search
+    ).get('vista');
+
+    const vista = Object.hasOwn(textosRegreso, vistaSolicitada)
+        ? vistaSolicitada
+        : 'pendientes';
+
+    volver.textContent = textosRegreso[vista];
+    volver.href = `incidentes.html?${new URLSearchParams({ vista })}`;
+}
 document.title = `RescateVial | ${titulo.textContent}`;
 
 function puedeCambiarPrioridad(incidente) {
