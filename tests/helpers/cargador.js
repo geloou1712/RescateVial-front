@@ -12,6 +12,7 @@ globalThis[clave] = contextos;
 const modulos = new Map([
     'api.js', 'datos.js', 'home.js', 'incidente-detalle.js', 'login.js',
     'main.js', 'navegacion.js', 'permisos.js', 'sesion.js',
+    'asignaciones-api.js', 'asignaciones-vista.js', 'asignaciones-incidente.js',
 ].map(nombre => [nombre, new URL(`src/js/${nombre}`, root).href]));
 const archivosJavaScript = new Set(modulos.values());
 const archivoHtml = new URL('src/partials/navegacion.html', root);

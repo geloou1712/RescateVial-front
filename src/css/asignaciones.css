@@ -1,0 +1,20 @@
+/* Mantener legibles todas las secciones dentro del área con desplazamiento. */
+.incidente-workspace > * { flex-shrink: 0; }
+#panel-asignaciones { margin-top: 24px; }
+.asignaciones-cabecera { flex-wrap: wrap; }
+.asignaciones-lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; }
+.asignacion-card { border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 16px; min-width: 0; }
+.asignacion-card h3 { margin: 0 0 12px; font-size: 1rem; }
+.asignacion-card dl { display: grid; grid-template-columns: minmax(90px, 1fr) 2fr; gap: 8px 12px; margin: 0; }
+.asignacion-card dt { font-weight: 600; }
+.asignacion-card dd { margin: 0; overflow-wrap: anywhere; }
+#seleccion-unidades { margin-top: 24px; border-top: 1px solid var(--color-border); padding-top: 18px; }
+#campos-asignacion { border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 14px; margin: 14px 0; min-width: 0; }
+#campos-asignacion legend { padding: 0 6px; font-weight: 600; }
+.unidades-opciones { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px; }
+.unidad-opcion { display: flex; align-items: flex-start; gap: 10px; padding: 12px; border: 1px solid var(--color-border); border-radius: var(--radius-md); cursor: pointer; }
+.unidad-opcion input { margin-top: 3px; flex: 0 0 auto; accent-color: var(--brand-teal); }
+.unidad-opcion span { overflow-wrap: anywhere; }
+#campos-asignacion:disabled .unidad-opcion { cursor: default; opacity: 0.65; }
+#resultados-asignaciones { margin-top: 18px; overflow-wrap: anywhere; }
+#resultados-asignaciones li { margin-bottom: 8px; }
