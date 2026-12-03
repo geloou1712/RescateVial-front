@@ -143,4 +143,7 @@ if (esOperador) {
     vistaOperador.addEventListener('change', recargarIncidentes);
 }
 
-recargarIncidentes();
+recargarIncidentes().catch(error => {
+    mensaje.textContent = error.message;
+    mensaje.hidden = false;
+});
