@@ -1957,3 +1957,6 @@ body[data-seccion] > main {
     width: 100%;
   }
 }
+#filtro-operador[hidden] {
+  display: none;
+}

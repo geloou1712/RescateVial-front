@@ -17,7 +17,7 @@ Desarrollado con HTML, CSS, JavaScript y Vite.
 | --- | --- |
 | Autenticación | Registro, login y consulta del usuario mediante la API real. |
 | Reportes ciudadanos | Creación, lista de reportes propios y detalle mediante la API; persistencia en PostgreSQL. |
-| Pendientes del operador | Consulta de incidentes pendientes y acceso a su detalle. |
+| Seguimiento del operador | Pendientes, en atención e historial de cerrados; selección y regreso conservados en la URL. Integración local. |
 | Prioridad | Cambio de prioridad publicado y probado desde Vercel contra Render. |
 | Usuarios | Lista, detalle, alta y edición con datos de demostración en localStorage. |
 | Unidades | Lista, detalle, alta y edición con datos de demostración en localStorage. |
@@ -27,7 +27,7 @@ La consulta y creación de asignaciones están integradas localmente, con selecc
 ## Roles y permisos
 
 - Ciudadano: registra incidentes y consulta sus propios reportes.
-- Operador: consulta los pendientes y puede modificar la prioridad en los estados permitidos.
+- Operador: consulta pendientes, incidentes en atención e historial, y puede modificar la prioridad en los estados permitidos.
 - Administrador: accede a las pantallas de usuarios y consulta incidentes; no modifica su prioridad.
 
 El formulario de reporte está restringido al ciudadano. Los formularios de prioridad y asignación se muestran únicamente al operador. El historial de asignaciones se consulta según los permisos del incidente.
@@ -42,7 +42,7 @@ Las restricciones visuales complementan las validaciones del backend. La API deb
 | Login | login.html |
 | Registro | registro.html |
 | Inicio por rol | home.html |
-| Mis reportes / Pendientes / Incidentes | incidentes.html |
+| Mis reportes / Seguimiento del operador / Incidentes | incidentes.html |
 | Detalle y prioridad | incidente-detalle.html?id=ID |
 | Reportar incidente | incidente-formulario.html |
 | Usuarios | usuarios.html |
@@ -74,6 +74,29 @@ Rutas utilizadas:
 | GET | /api/asignaciones?incidenteId=ID | Historial; nueva integración local |
 | GET | /api/unidades/disponibles | Selector con unidades reales; integración local |
 | POST | /api/asignaciones | Una asignación por unidad; integración local |
+
+## Seguimiento del operador: integración local
+
+El selector de `incidentes.html` ofrece pendientes, en atención e historial de
+incidentes cerrados. Pendientes consulta `GET /api/incidentes/pendientes`.
+Las otras dos vistas consultan `GET /api/incidentes`: el frontend muestra
+`EN_ATENCION`, o `FINALIZADO` y `CANCELADO`, respectivamente. No se añaden
+rutas ni parámetros de filtrado a la API.
+
+El parámetro `vista` de la página conserva la selección al recargar y al volver
+del detalle. Solo se admiten `pendientes`, `en-atencion` e `historial`; una opción
+desconocida regresa a pendientes. El ciudadano conserva Mis reportes y no ve el
+selector operativo. La API sigue siendo responsable de permisos y pertenencia.
+
+Durante la consulta se desactiva el selector y se retiran las filas anteriores.
+Los errores se muestran como errores de consulta, sin anunciarlos como listas
+vacías. El selector vuelve a habilitarse al terminar.
+
+Se verificaron localmente las tres opciones, la conservación al recargar y el
+enlace de regreso. Con los datos reales disponibles, en atención e historial
+devolvieron listas vacías. Las pruebas automatizadas verifican también registros
+de cada estado mediante respuestas HTTP simuladas. Estos cambios todavía
+requieren publicación; no implementan transiciones ni cierre de incidentes.
 
 ## Cambio de prioridad
 
@@ -131,11 +154,12 @@ npm test
 npm run build
 ```
 
-Verificación local del 2 de diciembre de 2026: 59 pruebas aprobadas y compilación correcta.
+Verificación local del 3 de diciembre de 2026: 73 pruebas aprobadas y compilación correcta.
 
 - `tests/auth.test.js`: sesión, cliente API, navegación y permisos.
 - `tests/prioridad.test.js`: roles, estados, guardado, envíos duplicados y errores.
 - `tests/asignaciones.test.js`: contrato, selección múltiple, resultados parciales, permisos y reconciliación.
+- `tests/seguimiento.test.js`: filtros por estado, roles, errores, carga y navegación de lista a detalle y regreso.
 - `tests/helpers/entorno.js`: entorno compartido que simula navegador, sesión y respuestas HTTP.
 - `tests/helpers/cargador.js`: importación nativa con lista explícita de módulos permitidos; el HTML se trata como datos.
 - `tests/cargador.test.js`: rechazo de rutas no permitidas, lectura del HTML y aislamiento de los entornos.
