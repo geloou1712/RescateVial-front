@@ -92,7 +92,7 @@ Durante el envío se bloquean los controles para evitar peticiones duplicadas. A
 
 ## Configuración local
 
-Requisitos: Node.js, npm y el backend local ejecutándose.
+Requisitos: Node.js 22.15 o posterior, npm y el backend local ejecutándose. Verificado con Node.js 24.22.1.
 
 Crear `.env.local` en la raíz del frontend:
 
@@ -118,11 +118,13 @@ npm test
 npm run build
 ```
 
-Verificación local del 2 de diciembre de 2026: 35 pruebas aprobadas y compilación correcta.
+Verificación local del 2 de diciembre de 2026: 38 pruebas aprobadas y compilación correcta.
 
 - `tests/auth.test.js`: sesión, cliente API, navegación y permisos.
 - `tests/prioridad.test.js`: roles, estados, guardado, envíos duplicados y errores.
 - `tests/helpers/entorno.js`: entorno compartido que simula navegador, sesión y respuestas HTTP.
+- `tests/helpers/cargador.js`: importación nativa con lista explícita de módulos permitidos; el HTML se trata como datos.
+- `tests/cargador.test.js`: rechazo de rutas no permitidas, lectura del HTML y aislamiento de los entornos.
 
 Las pruebas ejecutan los módulos reales con API y navegador simulados. No modifican Neon ni sustituyen las pruebas del backend.
 
