@@ -18,6 +18,17 @@
       <a class="btn btn-accent btn-pill" href="incidente-formulario.html">Reportar incidente</a>
     </header>
 
+    <div id="filtro-operador" class="form-group" hidden>
+      <label class="form-label" for="vista-operador">
+        Consultar incidentes
+      </label>
+      <select id="vista-operador" class="selectbox">
+        <option value="pendientes">Pendientes</option>
+        <option value="en-atencion">En atención</option>
+        <option value="historial">Historial de incidentes cerrados</option>
+      </select>
+    </div>
+
     <p id="mensaje-accion" class="status-alert" role="status" hidden></p>
     <p id="mensaje-vacio" class="status-alert" role="status" hidden>No hay incidentes registrados.</p>
 
