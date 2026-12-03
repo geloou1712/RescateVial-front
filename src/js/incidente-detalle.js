@@ -1,10 +1,60 @@
 import './main.js';
 import { obtenerIncidentePorId } from './datos.js';
 import { api } from './api.js';
-
+import { obtenerUsuario } from './sesion.js';
 const detalle = document.querySelector('#detalle-incidente');
 const id = new URLSearchParams(window.location.search).get('id');
+const rol = obtenerUsuario()?.role;
+const titulo = document.querySelector('#titulo-detalle');
+const descripcion = document.querySelector('#descripcion-detalle');
+const volver = document.querySelector('#volver-incidentes');
+const panelPrioridad = document.querySelector('#panel-prioridad');
+const formularioPrioridad = document.querySelector('#formulario-prioridad');
+const selectPrioridad = document.querySelector('#prioridad');
+const botonPrioridad = document.querySelector('#guardar-prioridad');
+const mensajePrioridad = document.querySelector('#mensaje-prioridad');
 
+let incidenteActual = null;
+let guardandoPrioridad = false;
+
+if (rol === 'ciudadano') {
+    titulo.textContent = 'Detalle de mi reporte';
+    descripcion.textContent = 'Consulta el estado y los datos de tu reporte.';
+    volver.textContent = 'Volver a mis reportes';
+} else if (rol === 'operador') {
+    titulo.textContent = 'Revisión del incidente';
+    descripcion.textContent = 'Consulta el reporte para coordinar su atención.';
+    volver.textContent = 'Volver a pendientes';
+}
+
+document.title = `RescateVial | ${titulo.textContent}`;
+
+function puedeCambiarPrioridad(incidente) {
+    return rol === 'operador' &&
+        ['PENDIENTE', 'EN_ATENCION'].includes(incidente?.estado);
+}
+
+function configurarPrioridad(incidente) {
+    incidenteActual = incidente;
+    panelPrioridad.hidden = rol !== 'operador';
+        if (!guardandoPrioridad) {
+        selectPrioridad.value = incidente.prioridad ?? '';
+    }
+
+    const bloqueado = guardandoPrioridad ||
+        !puedeCambiarPrioridad(incidente);
+
+    selectPrioridad.disabled = bloqueado;
+    botonPrioridad.disabled = bloqueado;
+    botonPrioridad.textContent = guardandoPrioridad
+        ? 'Guardando...'
+        : 'Guardar prioridad';
+
+    formularioPrioridad.setAttribute(
+        'aria-busy',
+        String(guardandoPrioridad)
+    );
+}
 function formatearFecha(valor) {
     if (!valor) return 'No registrada';
     const fecha = new Date(valor);
@@ -16,14 +66,20 @@ function formatearFecha(valor) {
     }).format(fecha);
 }
 
-async function mostrarDetalle() {
+async function mostrarDetalle(incidenteActualizado = null) {
     if (!id || !/^[1-9]\d*$/.test(id)) {
         detalle.textContent = 'El identificador del reporte no es válido.';
         return;
     }
 
+        panelPrioridad.hidden = true;
+    selectPrioridad.disabled = true;
+    botonPrioridad.disabled = true;
+    incidenteActual = null;
+
     detalle.textContent = 'Cargando reporte...';
-    const incidente = await obtenerIncidentePorId(id);
+    const incidente = incidenteActualizado ??
+        await obtenerIncidentePorId(id);
     if (!incidente) {
         detalle.textContent = 'Incidente no encontrado.';
         return;
@@ -63,7 +119,62 @@ async function mostrarDetalle() {
         tarjeta.appendChild(aviso);
     }
     detalle.replaceChildren(tarjeta);
+    configurarPrioridad(incidente);
+
+    if (rol === 'operador' && !puedeCambiarPrioridad(incidente)) {
+        mensajePrioridad.textContent =
+            'La prioridad no puede modificarse en este estado.';
+    }
 }
+formularioPrioridad.addEventListener('submit', async evento => {
+    evento.preventDefault();
+
+    if (guardandoPrioridad || !puedeCambiarPrioridad(incidenteActual)) {
+        return;
+    }
+
+    const prioridad = selectPrioridad.value;
+    if (!['BAJA', 'MEDIA', 'ALTA'].includes(prioridad)) {
+        mensajePrioridad.textContent = 'Selecciona una prioridad válida.';
+        return;
+    }
+
+    guardandoPrioridad = true;
+    configurarPrioridad(incidenteActual);
+    mensajePrioridad.textContent = 'Guardando prioridad...';
+
+    try {
+        const actualizado = await api.put(
+            `/api/incidentes/${encodeURIComponent(id)}/prioridad`,
+            { prioridad }
+        );
+
+        await mostrarDetalle(actualizado);
+        mensajePrioridad.textContent = 'Prioridad guardada correctamente.';
+    } catch (error) {
+        if (error.status === 409) {
+            try {
+                await mostrarDetalle();
+            } catch (errorConsulta) {
+                detalle.textContent =
+                    `${error.message} No se pudo actualizar el detalle: ${errorConsulta.message}`;
+            }
+        } else if (error.status === 404) {
+            incidenteActual = null;
+            panelPrioridad.hidden = true;
+            detalle.textContent = error.message;
+        }
+
+        mensajePrioridad.textContent = error.message;
+    } finally {
+        guardandoPrioridad = false;
+        formularioPrioridad.setAttribute('aria-busy', 'false');
+
+        if (incidenteActual) {
+            configurarPrioridad(incidenteActual);
+        }
+    }
+});
 
 mostrarDetalle().catch(error => {
     detalle.textContent = error.message;
