@@ -43,6 +43,9 @@ function detalleDePrueba({
             if (opciones.method === 'GET' && path === '/api/tipos-incidente') {
                 return respuesta(200, [{ id: 5, nombre: 'Obstáculo' }]);
             }
+            if (opciones.method === 'GET' && ['/api/asignaciones', '/api/unidades/disponibles'].includes(path)) {
+                return respuesta(200, []);
+            }
             if (opciones.method === 'PUT' && path === '/api/incidentes/25/prioridad') {
                 return guardar(opciones);
             }
