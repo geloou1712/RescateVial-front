@@ -1,7 +1,4 @@
-import fs from 'node:fs/promises';
-import vm from 'node:vm';
-
-const root = new URL('../../', import.meta.url);
+import { crearImportador } from './cargador.js';
 export const ciudadano = { name: 'Ana Torres', role: 'ciudadano' };
 export const administrador = { name: 'Luis Pérez', role: 'administrador' };
 export const respuesta = (status, body) => ({ status, ok: status >= 200 && status < 300, json: async () => body });
@@ -54,24 +51,6 @@ export function entorno({ usuario, ruta = 'home.html', fetch = async () => respu
         FormData: class { constructor(form) { this.form = form; } [Symbol.iterator]() { return Object.entries(this.form.datos)[Symbol.iterator](); } },
         fetch: async (...args) => { llamadas.push(args); return fetch(...args); },
     };
-    const context = vm.createContext(sandbox);
-    const cache = new Map();
-    async function cargar(url) {
-        if (cache.has(url.href)) return cache.get(url.href);
-        const raw = url.search === '?raw';
-        const contenido = await fs.readFile(new URL(url.pathname, url), 'utf8');
-        const modulo = new vm.SourceTextModule(raw ? `export default ${JSON.stringify(contenido)};` : contenido, {
-            context, identifier: url.href,
-            initializeImportMeta(meta) { meta.env = { VITE_API_URL: env }; },
-        });
-        cache.set(url.href, modulo);
-        return modulo;
-    }
-    async function importar(nombre) {
-        const modulo = await cargar(new URL('src/js/' + nombre, root));
-        if (modulo.status === 'unlinked') await modulo.link((specifier, parent) => cargar(new URL(specifier, parent.identifier)));
-        if (modulo.status === 'linked') await modulo.evaluate();
-        return modulo.namespace;
-    }
+    const importar = crearImportador(sandbox, env);
     return { importar, storage, elementos, elemento, formulario, enlaces, eventos, reemplazos, llamadas, sandbox };
 }
