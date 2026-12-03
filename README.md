@@ -19,10 +19,11 @@ Desarrollado con HTML, CSS, JavaScript y Vite.
 | Reportes ciudadanos | Creación, lista de reportes propios y detalle mediante la API; persistencia en PostgreSQL. |
 | Seguimiento del operador | Pendientes, en atención e historial de cerrados; selección y regreso conservados en la URL. Integración local. |
 | Prioridad | Cambio de prioridad publicado y probado desde Vercel contra Render. |
+| Estados de asignación | Iniciar atención, finalizar y cancelar con motivo; integración local con confirmaciones y recuperación ante errores. |
 | Usuarios | Lista, detalle, alta y edición con datos de demostración en localStorage. |
 | Unidades | Lista, detalle, alta y edición con datos de demostración en localStorage. |
 
-La consulta y creación de asignaciones están integradas localmente, con selección múltiple y resultados por unidad. La disponibilidad usa PostgreSQL y puede devolver una lista vacía. El contrato de unidades sigue pendiente de revisión con Santiago. La edición de incidentes, las transiciones de atención y el cierre o cancelación todavía están pendientes.
+La consulta y creación de asignaciones están integradas localmente, con selección múltiple y resultados por unidad. La disponibilidad usa PostgreSQL y puede devolver una lista vacía. El contrato de unidades sigue pendiente de revisión con Santiago. El inicio, finalización y cancelación de asignaciones están integrados localmente y probados contra PostgreSQL local aislado. La edición y el cierre o cancelación de incidentes siguen pendientes.
 
 ## Roles y permisos
 
@@ -74,6 +75,7 @@ Rutas utilizadas:
 | GET | /api/asignaciones?incidenteId=ID | Historial; nueva integración local |
 | GET | /api/unidades/disponibles | Selector con unidades reales; integración local |
 | POST | /api/asignaciones | Una asignación por unidad; integración local |
+| PUT | /api/asignaciones/{id}/estado | Iniciar, finalizar o cancelar una asignación; solo backend local |
 
 ## Seguimiento del operador: integración local
 
@@ -126,6 +128,35 @@ El historial muestra unidad, estado, fecha y motivo de cancelación cuando exist
 
 Consulta [el contrato y los límites de prueba](docs/asignaciones-incidente.md). Esta implementación requiere el backend local de asignaciones y unidades válidas de PostgreSQL para verificar un guardado real.
 
+## Estados de asignación: integración local
+
+Solo el operador puede cambiar estados. Desde `ASIGNADA` se puede iniciar
+atención (`EN_ATENCION`) o cancelar; desde `EN_ATENCION` se puede finalizar
+(`FINALIZADA`) o cancelar. Las asignaciones cerradas permanecen como historial.
+El backend valida también la cuenta, su rol actual y el estado del incidente.
+
+Finalizar y cancelar requieren confirmación en la tarjeta. La cancelación exige
+un motivo no vacío, enviado sin espacios exteriores. El cliente no envía datos
+de identidad, operador ni fecha. Durante una operación se bloquean las acciones
+de estado, prioridad, selección de unidades y actualización.
+
+Después de guardar o recibir un conflicto se consultan historial, disponibles y
+detalle. Si se pierde la respuesta, se vuelve a consultar antes de habilitar un
+intento explícito; no se reenvía automáticamente. Una lectura fallida bloquea
+nuevos cambios hasta actualizar correctamente. El mensaje distingue un cambio
+confirmado de un estado observado tras perder la respuesta.
+
+Se probó el recorrido con navegador y API reales sobre PostgreSQL local aislado:
+prioridad, tres unidades, inicio, finalización, cancelación desde ambos estados
+activos, motivo obligatorio y recortado, liberación y reasignación de una unidad,
+persistencia al recargar y consulta ciudadana sin acciones operativas. También
+se comprobó el formulario en móvil. El incidente permaneció `EN_ATENCION` aun
+cuando todas sus asignaciones quedaron cerradas: su cierre es independiente.
+
+La operación de estados aún no está publicada en Render. No se usaron Neon ni
+datos de producción en estas pruebas. Consulta [el contrato y la reproducción
+local](docs/estados-asignacion.md) antes de probar manualmente.
+
 ## Configuración local
 
 Requisitos: Node.js 22.15 o posterior, npm y el backend local ejecutándose. Verificado con Node.js 24.22.1.
@@ -154,12 +185,13 @@ npm test
 npm run build
 ```
 
-Verificación local del 3 de diciembre de 2026: 73 pruebas aprobadas y compilación correcta.
+Verificación local del 3 de diciembre de 2026: 91 pruebas aprobadas y compilación correcta.
 
 - `tests/auth.test.js`: sesión, cliente API, navegación y permisos.
 - `tests/prioridad.test.js`: roles, estados, guardado, envíos duplicados y errores.
 - `tests/asignaciones.test.js`: contrato, selección múltiple, resultados parciales, permisos y reconciliación.
 - `tests/seguimiento.test.js`: filtros por estado, roles, errores, carga y navegación de lista a detalle y regreso.
+- `tests/estados-asignacion.test.js`: transiciones, confirmaciones, permisos, bloqueos, errores y reconciliación del estado.
 - `tests/helpers/entorno.js`: entorno compartido que simula navegador, sesión y respuestas HTTP.
 - `tests/helpers/cargador.js`: importación nativa con lista explícita de módulos permitidos; el HTML se trata como datos.
 - `tests/cargador.test.js`: rechazo de rutas no permitidas, lectura del HTML y aislamiento de los entornos.
@@ -175,7 +207,7 @@ También se verificó manualmente el guardado de prioridad contra el backend loc
 
 En Vercel, configurar `VITE_API_URL` con la URL base pública del backend y volver a desplegar cuando cambie la variable. El backend debe autorizar el origen del frontend mediante CORS.
 
-Prioridad ya está publicada y fue verificada desde Vercel. Las nuevas operaciones de asignaciones y disponibles todavía requieren integrar y desplegar su backend antes de publicar esta rama del frontend. Las pruebas de creación con unidades reales siguen pendientes de esa coordinación.
+Prioridad ya está publicada y fue verificada desde Vercel. La creación y consulta de asignaciones y disponibles están integradas en el código; comprobar la versión realmente desplegada antes de usarlas en producción. El nuevo PUT de estados sigue siendo local y requiere integrar, desplegar y verificar el backend antes de publicar sus controles. La creación y los cambios de estado ya se probaron con PostgreSQL local aislado; la comprobación en producción requiere coordinación y autorización para los datos de prueba.
 
 ## Flujo de trabajo
 
