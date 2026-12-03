@@ -18,3 +18,9 @@
 #campos-asignacion:disabled .unidad-opcion { cursor: default; opacity: 0.65; }
 #resultados-asignaciones { margin-top: 18px; overflow-wrap: anywhere; }
 #resultados-asignaciones li { margin-bottom: 8px; }
+
+.asignacion-operaciones { margin-top: 16px; }
+.asignacion-acciones:not([hidden]) { display: flex; flex-wrap: wrap; gap: 8px; }
+.asignacion-confirmacion:not([hidden]), .asignacion-motivo:not([hidden]) { display: grid; gap: 10px; }
+.asignacion-confirmacion p { margin: 0; }
+.asignacion-motivo textarea { width: 100%; min-height: 96px; resize: vertical; }
