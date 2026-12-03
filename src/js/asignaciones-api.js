@@ -32,3 +32,18 @@ export function crearAsignacion(incidenteId, unidadId) {
         unidadId: idNumerico(unidadId),
     });
 }
+
+export function actualizarEstadoAsignacion(asignacionId, estado, motivoCancelacion = null) {
+    if (!['EN_ATENCION', 'FINALIZADA', 'CANCELADA'].includes(estado)) {
+        throw new Error('Selecciona un estado válido.');
+    }
+    const datos = { estado };
+    if (estado === 'CANCELADA') {
+        const motivo = typeof motivoCancelacion === 'string' ? motivoCancelacion.trim() : '';
+        if (!motivo) throw new Error('El motivo de cancelación es obligatorio.');
+        datos.motivoCancelacion = motivo;
+    } else if (motivoCancelacion !== null) {
+        throw new Error('El motivo solo se permite al cancelar.');
+    }
+    return api.put(`/api/asignaciones/${idNumerico(asignacionId)}/estado`, datos);
+}
