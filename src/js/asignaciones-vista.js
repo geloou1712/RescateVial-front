@@ -5,8 +5,9 @@ function texto(etiqueta, contenido, clase = '') {
     return nodo;
 }
 
-export function mostrarHistorial(contenedor, asignaciones, formatearFecha) {
+export function mostrarHistorial(contenedor, asignaciones, formatearFecha, crearAcciones) {
     contenedor.replaceChildren();
+    const controles = [];
     for (const asignacion of asignaciones) {
         const tarjeta = document.createElement('article');
         tarjeta.className = 'asignacion-card';
@@ -25,8 +26,14 @@ export function mostrarHistorial(contenedor, asignaciones, formatearFecha) {
             datos.appendChild(texto('dd', valor ?? 'No registrado'));
         }
         tarjeta.appendChild(datos);
+        const acciones = crearAcciones?.(asignacion);
+        if (acciones) {
+            tarjeta.appendChild(acciones.nodo);
+            controles.push(acciones);
+        }
         contenedor.appendChild(tarjeta);
     }
+    return controles;
 }
 
 export function mostrarUnidades(contenedor, unidades, seleccionadas, alCambiar) {

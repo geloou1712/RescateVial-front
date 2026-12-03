@@ -1,9 +1,10 @@
 # Asignaciones del incidente en el frontend
 
 Integración local en `feature/asignaciones-incidente`. Contrato revisado en
-`RescateVial/docs/asignaciones-incidente.md`. Las nuevas operaciones del backend
-todavía no están desplegadas en Render. El contrato de unidades disponibles
-está implementado como propuesta y pendiente de revisión con Santiago.
+`RescateVial/docs/asignaciones-incidente.md`. La creación y consulta están
+integradas en el código del backend; verificar la versión desplegada de Render
+antes de usarlas en producción. El contrato de unidades disponibles sigue
+pendiente de revisión con Santiago. La operación nueva de estados sigue local.
 
 ## Rutas y permisos
 
@@ -54,10 +55,12 @@ y no modifican Neon.
 Para probar manualmente, ejecutar Vite con `VITE_API_URL=http://localhost:8080`
 y el backend con la implementación local de asignaciones. La consulta real
 puede devolver `[]`: se muestra el estado vacío y se bloquea el envío. Cargar
-unidades válidas y probar la creación persistente requiere coordinación con
-Santiago y autorización para esos datos. No se crearon unidades de ejemplo ni
-se hicieron cambios de producción como parte de esta integración frontend.
+unidades válidas de producción requiere coordinación con Santiago y
+autorización para esos datos. La creación persistente y los cambios de estado
+ya se probaron con unidades ficticias exclusivamente en PostgreSQL local
+aislado, como documenta estados-asignacion.md. No se cambió producción.
 
-Las transiciones de atención, cancelación de asignaciones y cierre de
-incidentes quedan para la siguiente entrega: no hay controles conectados a
-rutas inexistentes.
+Las transiciones de atención y cancelación de asignaciones ya tienen
+integración local; consultar [estados de asignación](estados-asignacion.md).
+Su endpoint todavía requiere publicación. El cierre manual de incidentes
+sigue pendiente y no tiene controles conectados a rutas inexistentes.
