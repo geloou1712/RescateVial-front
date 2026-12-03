@@ -18,10 +18,12 @@ async function request(method, ruta, datos) {
     }
     if (respuesta.status === 401 && !rutasPublicas.has(ruta)) {
         cerrarSesion();
-        throw new Error('Tu sesión expiró. Inicia sesión de nuevo.');
+        const error = new Error('Tu sesión expiró. Inicia sesión de nuevo.');
+        error.status = 401;
+        throw error;
     }
     const contenido = await respuesta.json().catch(() => null);
-        if (!respuesta.ok) {
+    if (!respuesta.ok) {
         const error = new Error(
             contenido?.message ?? contenido?.mensaje ?? 'Error ' + respuesta.status
         );

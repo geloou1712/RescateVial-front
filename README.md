@@ -18,11 +18,11 @@ Desarrollado con HTML, CSS, JavaScript y Vite.
 | Autenticación | Registro, login y consulta del usuario mediante la API real. |
 | Reportes ciudadanos | Creación, lista de reportes propios y detalle mediante la API; persistencia en PostgreSQL. |
 | Pendientes del operador | Consulta de incidentes pendientes y acceso a su detalle. |
-| Prioridad | Cambio de prioridad implementado y probado contra el backend local; pendiente de publicación. |
+| Prioridad | Cambio de prioridad publicado y probado desde Vercel contra Render. |
 | Usuarios | Lista, detalle, alta y edición con datos de demostración en localStorage. |
 | Unidades | Lista, detalle, alta y edición con datos de demostración en localStorage. |
 
-La edición de incidentes, las asignaciones y el cierre o cancelación de incidentes todavía están pendientes.
+La consulta y creación de asignaciones están integradas localmente, con selección múltiple y resultados por unidad. La disponibilidad usa PostgreSQL y puede devolver una lista vacía. El contrato de unidades sigue pendiente de revisión con Santiago. La edición de incidentes, las transiciones de atención y el cierre o cancelación todavía están pendientes.
 
 ## Roles y permisos
 
@@ -30,7 +30,7 @@ La edición de incidentes, las asignaciones y el cierre o cancelación de incide
 - Operador: consulta los pendientes y puede modificar la prioridad en los estados permitidos.
 - Administrador: accede a las pantallas de usuarios y consulta incidentes; no modifica su prioridad.
 
-El formulario de reporte está restringido al ciudadano. El formulario de prioridad se muestra únicamente al operador.
+El formulario de reporte está restringido al ciudadano. Los formularios de prioridad y asignación se muestran únicamente al operador. El historial de asignaciones se consulta según los permisos del incidente.
 
 Las restricciones visuales complementan las validaciones del backend. La API debe comprobar autenticación, rol, pertenencia y reglas de negocio.
 
@@ -70,7 +70,10 @@ Rutas utilizadas:
 | GET | /api/incidentes | Consultar incidentes según el rol |
 | GET | /api/incidentes/pendientes | Consultar pendientes |
 | GET | /api/incidentes/{id} | Consultar detalle |
-| PUT | /api/incidentes/{id}/prioridad | Actualizar prioridad; disponible localmente |
+| PUT | /api/incidentes/{id}/prioridad | Actualizar prioridad |
+| GET | /api/asignaciones?incidenteId=ID | Historial; nueva integración local |
+| GET | /api/unidades/disponibles | Selector con unidades reales; integración local |
+| POST | /api/asignaciones | Una asignación por unidad; integración local |
 
 ## Cambio de prioridad
 
@@ -89,6 +92,16 @@ Ejemplo de petición:
 La respuesta contiene el incidente actualizado. El frontend utiliza esa respuesta para actualizar el detalle.
 
 Durante el envío se bloquean los controles para evitar peticiones duplicadas. Ante un 409 se muestra el mensaje del backend y se vuelve a consultar el incidente. Los incidentes FINALIZADO y CANCELADO muestran los controles deshabilitados.
+
+## Asignaciones: integración local
+
+El operador selecciona una o varias unidades disponibles, después de asignar prioridad. Se envía un POST por unidad, en secuencia. Los éxitos se conservan cuando otra unidad falla; el resumen muestra el resultado individual.
+
+Ante un fallo de red se consulta el historial antes de permitir un reintento. Al terminar se actualizan las asignaciones, la disponibilidad y el estado del incidente. La creación de la primera asignación pasa el incidente a EN_ATENCION.
+
+El historial muestra unidad, estado, fecha y motivo de cancelación cuando existe. El contrato actual identifica cada unidad por ID; no se utiliza la lista antigua en memoria para obtener sus nombres.
+
+Consulta [el contrato y los límites de prueba](docs/asignaciones-incidente.md). Esta implementación requiere el backend local de asignaciones y unidades válidas de PostgreSQL para verificar un guardado real.
 
 ## Configuración local
 
@@ -118,10 +131,11 @@ npm test
 npm run build
 ```
 
-Verificación local del 2 de diciembre de 2026: 38 pruebas aprobadas y compilación correcta.
+Verificación local del 2 de diciembre de 2026: 59 pruebas aprobadas y compilación correcta.
 
 - `tests/auth.test.js`: sesión, cliente API, navegación y permisos.
 - `tests/prioridad.test.js`: roles, estados, guardado, envíos duplicados y errores.
+- `tests/asignaciones.test.js`: contrato, selección múltiple, resultados parciales, permisos y reconciliación.
 - `tests/helpers/entorno.js`: entorno compartido que simula navegador, sesión y respuestas HTTP.
 - `tests/helpers/cargador.js`: importación nativa con lista explícita de módulos permitidos; el HTML se trata como datos.
 - `tests/cargador.test.js`: rechazo de rutas no permitidas, lectura del HTML y aislamiento de los entornos.
@@ -137,7 +151,7 @@ También se verificó manualmente el guardado de prioridad contra el backend loc
 
 En Vercel, configurar `VITE_API_URL` con la URL base pública del backend y volver a desplegar cuando cambie la variable. El backend debe autorizar el origen del frontend mediante CORS.
 
-La actualización de prioridad todavía requiere integrar y desplegar el cambio del backend antes de probarse públicamente.
+Prioridad ya está publicada y fue verificada desde Vercel. Las nuevas operaciones de asignaciones y disponibles todavía requieren integrar y desplegar su backend antes de publicar esta rama del frontend. Las pruebas de creación con unidades reales siguen pendientes de esa coordinación.
 
 ## Flujo de trabajo
 

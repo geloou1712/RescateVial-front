@@ -1,6 +1,7 @@
 import './main.js';
 import { obtenerIncidentePorId } from './datos.js';
 import { api } from './api.js';
+import { crearPanelAsignaciones } from './asignaciones-incidente.js';
 import { obtenerUsuario } from './sesion.js';
 const detalle = document.querySelector('#detalle-incidente');
 const id = new URLSearchParams(window.location.search).get('id');
@@ -16,6 +17,22 @@ const mensajePrioridad = document.querySelector('#mensaje-prioridad');
 
 let incidenteActual = null;
 let guardandoPrioridad = false;
+let gestionandoAsignaciones = false;
+const panelAsignaciones = crearPanelAsignaciones({
+    rol,
+    formatearFecha,
+    actualizarIncidente: async () => {
+        try { return await mostrarDetalle(null, false); }
+        catch (error) {
+            detalle.textContent = error.message;
+            throw error;
+        }
+    },
+    alCambiarBloqueo: activo => {
+        gestionandoAsignaciones = activo;
+        if (incidenteActual) configurarPrioridad(incidenteActual, false);
+    },
+});
 
 if (rol === 'ciudadano') {
     titulo.textContent = 'Detalle de mi reporte';
@@ -34,14 +51,14 @@ function puedeCambiarPrioridad(incidente) {
         ['PENDIENTE', 'EN_ATENCION'].includes(incidente?.estado);
 }
 
-function configurarPrioridad(incidente) {
+function configurarPrioridad(incidente, sincronizarValor = true) {
     incidenteActual = incidente;
     panelPrioridad.hidden = rol !== 'operador';
-        if (!guardandoPrioridad) {
+    if (!guardandoPrioridad && sincronizarValor) {
         selectPrioridad.value = incidente.prioridad ?? '';
     }
 
-    const bloqueado = guardandoPrioridad ||
+    const bloqueado = guardandoPrioridad || gestionandoAsignaciones ||
         !puedeCambiarPrioridad(incidente);
 
     selectPrioridad.disabled = bloqueado;
@@ -66,16 +83,17 @@ function formatearFecha(valor) {
     }).format(fecha);
 }
 
-async function mostrarDetalle(incidenteActualizado = null) {
+async function mostrarDetalle(incidenteActualizado = null, cargarAsignaciones = true) {
     if (!id || !/^[1-9]\d*$/.test(id)) {
         detalle.textContent = 'El identificador del reporte no es válido.';
         return;
     }
 
-        panelPrioridad.hidden = true;
+    panelPrioridad.hidden = true;
     selectPrioridad.disabled = true;
     botonPrioridad.disabled = true;
     incidenteActual = null;
+    if (cargarAsignaciones) panelAsignaciones.ocultar();
 
     detalle.textContent = 'Cargando reporte...';
     const incidente = incidenteActualizado ??
@@ -125,11 +143,13 @@ async function mostrarDetalle(incidenteActualizado = null) {
         mensajePrioridad.textContent =
             'La prioridad no puede modificarse en este estado.';
     }
+    if (cargarAsignaciones) await panelAsignaciones.cargar(incidente);
+    return incidente;
 }
 formularioPrioridad.addEventListener('submit', async evento => {
     evento.preventDefault();
 
-    if (guardandoPrioridad || !puedeCambiarPrioridad(incidenteActual)) {
+    if (guardandoPrioridad || gestionandoAsignaciones || !puedeCambiarPrioridad(incidenteActual)) {
         return;
     }
 
@@ -140,6 +160,7 @@ formularioPrioridad.addEventListener('submit', async evento => {
     }
 
     guardandoPrioridad = true;
+    panelAsignaciones.bloquear(true);
     configurarPrioridad(incidenteActual);
     mensajePrioridad.textContent = 'Guardando prioridad...';
 
@@ -162,12 +183,14 @@ formularioPrioridad.addEventListener('submit', async evento => {
         } else if (error.status === 404) {
             incidenteActual = null;
             panelPrioridad.hidden = true;
+            panelAsignaciones.ocultar();
             detalle.textContent = error.message;
         }
 
         mensajePrioridad.textContent = error.message;
     } finally {
         guardandoPrioridad = false;
+        panelAsignaciones.bloquear(false);
         formularioPrioridad.setAttribute('aria-busy', 'false');
 
         if (incidenteActual) {
