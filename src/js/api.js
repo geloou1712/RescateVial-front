@@ -21,7 +21,13 @@ async function request(method, ruta, datos) {
         throw new Error('Tu sesión expiró. Inicia sesión de nuevo.');
     }
     const contenido = await respuesta.json().catch(() => null);
-    if (!respuesta.ok) throw new Error(contenido?.message ?? contenido?.mensaje ?? 'Error ' + respuesta.status);
+        if (!respuesta.ok) {
+        const error = new Error(
+            contenido?.message ?? contenido?.mensaje ?? 'Error ' + respuesta.status
+        );
+        error.status = respuesta.status;
+        throw error;
+    }
     return contenido;
 }
 
