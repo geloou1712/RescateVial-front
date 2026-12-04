@@ -2,6 +2,7 @@ import './main.js';
 import { obtenerIncidentePorId } from './datos.js';
 import { api } from './api.js';
 import { crearPanelAsignaciones } from './asignaciones-incidente.js';
+import { crearPanelCierre } from './cierre-incidente.js';
 import { obtenerUsuario } from './sesion.js';
 const detalle = document.querySelector('#detalle-incidente');
 const id = new URLSearchParams(window.location.search).get('id');
@@ -18,6 +19,9 @@ const mensajePrioridad = document.querySelector('#mensaje-prioridad');
 let incidenteActual = null;
 let guardandoPrioridad = false;
 let gestionandoAsignaciones = false;
+let cerrandoIncidente = false;
+let cierreSinPermiso = false;
+let panelCierre = null;
 const panelAsignaciones = crearPanelAsignaciones({
     rol,
     formatearFecha,
@@ -30,6 +34,23 @@ const panelAsignaciones = crearPanelAsignaciones({
     },
     alCambiarBloqueo: activo => {
         gestionandoAsignaciones = activo;
+        if (incidenteActual) configurarPrioridad(incidenteActual, false);
+        panelCierre?.actualizar(!activo);
+    },
+});
+panelCierre = crearPanelCierre({
+    rol,
+    obtenerContexto: () => ({
+        incidente: incidenteActual,
+        ocupado: guardandoPrioridad || gestionandoAsignaciones,
+        historial: panelAsignaciones.estadoCierre(),
+    }),
+    aplicarIncidente: cerrado => mostrarDetalle(cerrado, false),
+    refrescar: () => panelAsignaciones.refrescar(),
+    alCambiarBloqueo: (activo, sinPermiso) => {
+        cerrandoIncidente = activo;
+        cierreSinPermiso = sinPermiso;
+        panelAsignaciones.bloquear(activo || sinPermiso || guardandoPrioridad);
         if (incidenteActual) configurarPrioridad(incidenteActual, false);
     },
 });
@@ -73,7 +94,7 @@ function configurarPrioridad(incidente, sincronizarValor = true) {
         selectPrioridad.value = incidente.prioridad ?? '';
     }
 
-    const bloqueado = guardandoPrioridad || gestionandoAsignaciones ||
+    const bloqueado = guardandoPrioridad || gestionandoAsignaciones || cerrandoIncidente || cierreSinPermiso ||
         !puedeCambiarPrioridad(incidente);
 
     selectPrioridad.disabled = bloqueado;
@@ -86,6 +107,7 @@ function configurarPrioridad(incidente, sincronizarValor = true) {
         'aria-busy',
         String(guardandoPrioridad)
     );
+    panelCierre?.actualizar();
 }
 function formatearFecha(valor) {
     if (!valor) return 'No registrada';
@@ -108,6 +130,7 @@ async function mostrarDetalle(incidenteActualizado = null, cargarAsignaciones = 
     selectPrioridad.disabled = true;
     botonPrioridad.disabled = true;
     incidenteActual = null;
+    panelCierre.actualizar();
     if (cargarAsignaciones) panelAsignaciones.ocultar();
 
     detalle.textContent = 'Cargando reporte...';
@@ -138,6 +161,12 @@ async function mostrarDetalle(incidenteActualizado = null, cargarAsignaciones = 
         ['Prioridad', incidente.prioridad ?? 'Sin prioridad'],
         ['Estado', incidente.estado],
     ];
+    if (incidente.estado === 'CANCELADO') {
+        const motivo = typeof incidente.motivoCancelacion === 'string'
+            ? incidente.motivoCancelacion.trim()
+            : '';
+        campos.push(['Motivo de cancelación', motivo || 'No registrado']);
+    }
     const tarjeta = document.createElement('div');
     tarjeta.className = 'detalle';
     for (const [etiqueta, valor] of campos) {
@@ -164,7 +193,7 @@ async function mostrarDetalle(incidenteActualizado = null, cargarAsignaciones = 
 formularioPrioridad.addEventListener('submit', async evento => {
     evento.preventDefault();
 
-    if (guardandoPrioridad || gestionandoAsignaciones || !puedeCambiarPrioridad(incidenteActual)) {
+    if (guardandoPrioridad || gestionandoAsignaciones || cerrandoIncidente || cierreSinPermiso || !puedeCambiarPrioridad(incidenteActual)) {
         return;
     }
 
@@ -205,7 +234,7 @@ formularioPrioridad.addEventListener('submit', async evento => {
         mensajePrioridad.textContent = error.message;
     } finally {
         guardandoPrioridad = false;
-        panelAsignaciones.bloquear(false);
+        panelAsignaciones.bloquear(cerrandoIncidente || cierreSinPermiso);
         formularioPrioridad.setAttribute('aria-busy', 'false');
 
         if (incidenteActual) {
