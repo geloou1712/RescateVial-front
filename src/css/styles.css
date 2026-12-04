@@ -1960,3 +1960,8 @@ body[data-seccion] > main {
 #filtro-operador[hidden] {
   display: none;
 }
+
+/* Respetar hidden en enlaces y botones de la edición de reportes. */
+#editar-reporte[hidden], #revisar-datos-reporte[hidden] { display: none; }
+#editar-reporte { align-self: flex-start; margin-bottom: 14px; }
+#revisar-datos-reporte { align-self: flex-start; margin-bottom: 14px; }
