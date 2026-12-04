@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RescateVial | Servicios de apoyo</title>
+  <link rel="stylesheet" href="src/css/styles.css">
+</head>
+<body data-seccion="servicios-apoyo">
+  <div id="site-nav"></div>
+
+  <main class="main-workspace">
+    <header class="page-header">
+      <div class="page-header-text">
+        <h1 class="page-title">Servicios de apoyo</h1>
+        <p class="page-subtitle">Consulta y administra los servicios disponibles.</p>
+      </div>
+      <a class="btn btn-primary btn-pill" href="servicio-apoyo-formulario.html">
+        Agregar servicio
+      </a>
+    </header>
+
+    <p id="mensaje" class="status-alert" role="status" aria-live="polite"></p>
+    <section class="card" aria-label="Lista de servicios de apoyo">
+      <div id="lista-servicios-apoyo"></div>
+    </section>
+  </main>
+
+  <script type="module" src="src/js/servicios-apoyo.js"></script>
+</body>
+</html>

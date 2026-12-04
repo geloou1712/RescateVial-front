@@ -13,7 +13,7 @@
     <header class="page-header">
       <div class="page-header-text">
         <h1 class="page-title">Formulario de usuario</h1>
-        <p class="page-subtitle">Registra o actualiza los datos de acceso del usuario</p>
+       <p class="page-subtitle">Registra un nuevo usuario</p>
       </div>
       <a class="btn btn-secondary btn-pill" href="usuarios.html">Volver a la lista de usuarios</a>
     </header>
@@ -59,8 +59,30 @@
           </div>
         </div>
 
+        <div class="form-group">
+  <label class="form-label" for="password">Contraseña:</label>
+  <input
+    class="textbox"
+    type="password"
+    id="password"
+    name="password"
+    minlength="6"
+    autocomplete="new-password"
+    required
+  >
+</div>
+
         <div class="form-actions">
           <a class="btn btn-secondary btn-pill" href="usuarios.html">Cancelar</a>
+          <label for="password">Contraseña:</label>
+            <input
+             type="password"
+             id="password"
+             name="password"
+             minlength="6"
+             autocomplete="new-password"
+             required
+            >
           <button class="btn btn-primary btn-pill" type="submit" id="guardar-usuario">Guardar usuario</button>
         </div>
       </form>

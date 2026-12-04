@@ -2,12 +2,26 @@ import './main.js';
 import {
     agregarUnidad,
     actualizarUnidad,
-    obtenerUnidadPorId
-} from "./datos.js";
+    obtenerUnidadPorId,
+} from './datos.js';
 
-const formulario = document.querySelector("#formulario-unidad");
-const parametros = new URLSearchParams(window.location.search);
-const id = parametros.get("id");
+const formulario = document.querySelector('#formulario-unidad');
+const botonGuardar = formulario.querySelector('[type="submit"]');
+const parametros = new URLSearchParams(location.search);
+const id = parametros.get('id');
+
+function mostrarError(texto) {
+    let mensaje = document.querySelector('#mensaje-unidad');
+
+    if (!mensaje) {
+        mensaje = document.createElement('p');
+        mensaje.id = 'mensaje-unidad';
+        mensaje.setAttribute('role', 'alert');
+        formulario.prepend(mensaje);
+    }
+
+    mensaje.textContent = texto;
+}
 
 async function prepararFormulario() {
     if (!id) return;
@@ -15,36 +29,65 @@ async function prepararFormulario() {
     const unidad = await obtenerUnidadPorId(id);
 
     if (!unidad) {
-        window.location.href = "unidades.html";
+        mostrarError('Unidad no encontrada.');
+        botonGuardar.disabled = true;
         return;
     }
 
-    document.querySelector("#titulo-formulario").textContent = "Editar unidad";
+    document.querySelector('#titulo-formulario').textContent = 'Editar unidad';
 
-    Object.entries(unidad).forEach(([campo, valor]) => {
-        const elemento = formulario.elements.namedItem(campo);
-
-        if (elemento) {
-            elemento.value = valor;
+    for (const campo of [
+        'codigo_unidad',
+        'tipo_unidad',
+        'placas',
+        'marca',
+        'modelo',
+        'capacidad',
+        'ubicacion_actual',
+        'disponibilidad',
+        'estado',
+    ]) {
+        if (formulario.elements[campo]) {
+            formulario.elements[campo].value = unidad[campo] ?? '';
         }
-    });
+    }
 }
 
-formulario.addEventListener("submit", async evento => {
+formulario.addEventListener('submit', async evento => {
     evento.preventDefault();
 
-    const datos = Object.fromEntries(new FormData(formulario));
+    const datos = Object.fromEntries(
+        new FormData(formulario).entries()
+    );
 
-    if (id) {
-        await actualizarUnidad(id, datos);
-        window.location.href = `unidad-detalle.html?id=${encodeURIComponent(id)}`;
-    } else {
-        await agregarUnidad(datos);
-        window.location.href = "unidades.html";
+    for (const campo of Object.keys(datos)) {
+        datos[campo] = datos[campo].trim();
+    }
+
+    datos.capacidad = Number(datos.capacidad);
+
+    if (!Number.isFinite(datos.capacidad) || datos.capacidad < 1) {
+        mostrarError('La capacidad debe ser un número mayor que cero.');
+        return;
+    }
+
+    botonGuardar.disabled = true;
+
+    try {
+        if (id) {
+            await actualizarUnidad(id, datos);
+            location.href = `unidad-detalle.html?id=${encodeURIComponent(id)}`;
+        } else {
+            await agregarUnidad(datos);
+            location.href = 'unidades.html';
+        }
+    } catch (error) {
+        mostrarError(`No se pudo guardar la unidad: ${error.message}`);
+        botonGuardar.disabled = false;
     }
 });
 
 prepararFormulario().catch(error => {
-    console.error("Error al preparar el formulario:", error);
-    window.alert("No se pudo cargar la información de la unidad.");
+    mostrarError(`No se pudo cargar la unidad: ${error.message}`);
+    botonGuardar.disabled = true;
 });

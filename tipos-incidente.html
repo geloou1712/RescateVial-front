@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RescateVial | Tipos de incidente</title>
+  <link rel="stylesheet" href="src/css/styles.css">
+</head>
+<body data-seccion="tipos-incidente">
+  <div id="site-nav"></div>
+
+  <main class="main-workspace">
+    <header class="page-header">
+      <div class="page-header-text">
+        <h1 class="page-title">Tipos de incidente</h1>
+        <p class="page-subtitle">Consulta los tipos de incidente disponibles.</p>
+      </div>
+      <a class="btn btn-primary btn-pill" href="tipo-incidente-formulario.html">
+        Agregar tipo
+      </a>
+    </header>
+
+    <p id="mensaje" class="status-alert" role="status">Cargando tipos...</p>
+
+    <section class="table-minimal-card" aria-label="Tipos de incidente">
+      <table class="table-minimal">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Descripción</th>
+            <th>Detalle</th>
+          </tr>
+        </thead>
+        <tbody id="lista-tipos-incidente"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script type="module" src="src/js/tipos-incidente.js"></script>
+</body>
+</html>
