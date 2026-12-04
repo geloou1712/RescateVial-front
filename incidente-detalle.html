@@ -76,6 +76,29 @@
         </section>
       </div>
     </section>
+    <section id="panel-cierre-incidente" hidden aria-labelledby="titulo-cierre-incidente">
+      <div class="card">
+        <h2 id="titulo-cierre-incidente">Cerrar incidente</h2>
+        <p id="aviso-cierre-incidente" class="status-alert" role="status"></p>
+        <div class="cierre-acciones">
+          <button id="solicitar-finalizacion" class="btn btn-secondary btn-pill" type="button" disabled>Finalizar incidente</button>
+          <button id="solicitar-cancelacion" class="btn btn-secondary btn-pill" type="button" disabled>Cancelar incidente</button>
+        </div>
+        <form id="formulario-cierre-incidente" hidden aria-labelledby="pregunta-cierre-incidente">
+          <p id="pregunta-cierre-incidente"></p>
+          <div id="grupo-motivo-incidente" hidden>
+            <label class="form-label" for="motivo-cancelacion-incidente">Motivo de cancelación del incidente</label>
+            <textarea id="motivo-cancelacion-incidente" class="textbox" rows="3" disabled></textarea>
+          </div>
+          <div class="cierre-acciones">
+            <button id="confirmar-cierre-incidente" class="btn btn-accent btn-pill" type="submit" disabled>Confirmar cierre</button>
+            <button id="volver-cierre-incidente" class="btn btn-secondary btn-pill" type="button">Volver sin cerrar</button>
+          </div>
+        </form>
+        <p id="mensaje-cierre-incidente" class="status-alert" role="status" aria-live="polite"></p>
+        <a id="historial-cierre-incidente" class="btn btn-secondary btn-pill" href="incidentes.html?vista=historial" hidden>Ver historial de incidentes</a>
+      </div>
+    </section>
   </main>
 
   <script type="module" src="src/js/incidente-detalle.js"></script>
