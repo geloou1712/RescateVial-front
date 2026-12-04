@@ -405,6 +405,14 @@ export function crearPanelAsignaciones({ rol, formatearFecha, actualizarIncident
 
     return {
         cargar,
+        refrescar: refrescarTodo,
+        estadoCierre() {
+            return {
+                correcto: historialCorrecto && !permisoBloqueado && !requiereActualizar &&
+                    asignaciones.every(a => ['ASIGNADA', 'EN_ATENCION', 'FINALIZADA', 'CANCELADA'].includes(a.estado)),
+                asignaciones: asignaciones.map(a => ({ id: a.id, estado: a.estado })),
+            };
+        },
         bloquear(activo) {
             bloqueoExterno = activo;
             actualizarControles();

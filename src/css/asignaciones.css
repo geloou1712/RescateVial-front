@@ -24,3 +24,11 @@
 .asignacion-confirmacion:not([hidden]), .asignacion-motivo:not([hidden]) { display: grid; gap: 10px; }
 .asignacion-confirmacion p { margin: 0; }
 .asignacion-motivo textarea { width: 100%; min-height: 96px; resize: vertical; }
+
+#panel-cierre-incidente { margin-top: 24px; }
+.cierre-acciones { display: flex; flex-wrap: wrap; gap: 10px; }
+#formulario-cierre-incidente:not([hidden]) { display: grid; gap: 14px; margin-top: 18px; }
+#grupo-motivo-incidente textarea { display: block; width: 100%; min-height: 96px; resize: vertical; }
+#aviso-cierre-incidente, #mensaje-cierre-incidente { overflow-wrap: anywhere; }
+#historial-cierre-incidente[hidden] { display: none; }
+#detalle-incidente .detalle p { min-width: 0; overflow-wrap: anywhere; }

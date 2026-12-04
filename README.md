@@ -153,9 +153,27 @@ persistencia al recargar y consulta ciudadana sin acciones operativas. También
 se comprobó el formulario en móvil. El incidente permaneció `EN_ATENCION` aun
 cuando todas sus asignaciones quedaron cerradas: su cierre es independiente.
 
-La operación de estados aún no está publicada en Render. No se usaron Neon ni
-datos de producción en estas pruebas. Consulta [el contrato y la reproducción
+El backend de estados de asignación fue publicado en Render desde main
+6042b8a. Su recorrido de escritura se verificó localmente; no se usaron Neon
+ni datos de producción en estas pruebas. Consulta [el contrato y la reproducción
 local](docs/estados-asignacion.md) antes de probar manualmente.
+
+## Cierre manual de incidentes: integración local
+
+El operador puede finalizar o cancelar un incidente abierto sin asignaciones
+activas. Finalizar exige al menos una atención finalizada; cancelar exige motivo.
+Ambos requieren confirmación y conservan el historial. El ciudadano consulta
+el resultado y el motivo de cancelación sin recibir controles operativos.
+
+Los controles de cierre, prioridad y asignaciones se bloquean entre sí durante
+el guardado. Ante un conflicto o una respuesta perdida se vuelve a consultar;
+no hay reintentos automáticos. El listado se consulta al volver y el historial
+incluye los incidentes finalizados y cancelados.
+
+Se verificaron ambos cierres desde el navegador contra PostgreSQL local aislado,
+su persistencia y la consulta ciudadana. El endpoint de cierre todavía requiere
+publicación del backend. Consulta [el contrato, las pruebas y los límites de
+despliegue](docs/cierre-incidente.md).
 
 ## Configuración local
 
@@ -185,12 +203,13 @@ npm test
 npm run build
 ```
 
-Verificación local del 3 de diciembre de 2026: 91 pruebas aprobadas y compilación correcta.
+Verificación local del 3 de diciembre de 2026: 113 pruebas aprobadas y compilación correcta.
 
 - `tests/auth.test.js`: sesión, cliente API, navegación y permisos.
 - `tests/prioridad.test.js`: roles, estados, guardado, envíos duplicados y errores.
 - `tests/asignaciones.test.js`: contrato, selección múltiple, resultados parciales, permisos y reconciliación.
 - `tests/seguimiento.test.js`: filtros por estado, roles, errores, carga y navegación de lista a detalle y regreso.
+- `tests/cierre-incidente.test.js` y `tests/cierre-incidente-operaciones.test.js`: motivos, cierre, confirmaciones, permisos, bloqueos y recuperación.
 - `tests/estados-asignacion.test.js`: transiciones, confirmaciones, permisos, bloqueos, errores y reconciliación del estado.
 - `tests/helpers/entorno.js`: entorno compartido que simula navegador, sesión y respuestas HTTP.
 - `tests/helpers/cargador.js`: importación nativa con lista explícita de módulos permitidos; el HTML se trata como datos.
@@ -207,7 +226,7 @@ También se verificó manualmente el guardado de prioridad contra el backend loc
 
 En Vercel, configurar `VITE_API_URL` con la URL base pública del backend y volver a desplegar cuando cambie la variable. El backend debe autorizar el origen del frontend mediante CORS.
 
-Prioridad ya está publicada y fue verificada desde Vercel. La creación y consulta de asignaciones y disponibles están integradas en el código; comprobar la versión realmente desplegada antes de usarlas en producción. El nuevo PUT de estados sigue siendo local y requiere integrar, desplegar y verificar el backend antes de publicar sus controles. La creación y los cambios de estado ya se probaron con PostgreSQL local aislado; la comprobación en producción requiere coordinación y autorización para los datos de prueba.
+Prioridad ya está publicada y fue verificada desde Vercel. La creación y consulta de asignaciones y disponibles están integradas en el código; comprobar la versión realmente desplegada antes de usarlas en producción. El PUT de estados de asignación ya está en main del backend y Render (6042b8a). El nuevo PUT de cierre de incidentes sigue siendo local y requiere integrar, desplegar y verificar el backend antes de publicar sus controles. La creación y los cambios de estado ya se probaron con PostgreSQL local aislado; la comprobación en producción requiere coordinación y autorización para los datos de prueba.
 
 ## Flujo de trabajo
 
