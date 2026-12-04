@@ -12,7 +12,7 @@ globalThis[clave] = contextos;
 const modulos = new Map([
     'api.js', 'datos.js', 'home.js', 'incidente-detalle.js', 'login.js',
     'incidentes.js', 'incidente-formulario.js', 'incidente-formulario-datos.js', 'edicion-incidente-api.js',
-    'main.js', 'navegacion.js', 'permisos.js', 'sesion.js',
+    'main.js', 'navegacion.js', 'permisos.js', 'sesion.js', 'registro.js',
     'asignaciones-api.js', 'asignaciones-vista.js', 'asignaciones-incidente.js',
     'asignaciones-estados.js', 'cierre-incidente-api.js', 'cierre-incidente.js',
 ].map(nombre => [nombre, new URL(`src/js/${nombre}`, root).href]));

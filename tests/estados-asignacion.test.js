@@ -287,7 +287,8 @@ test('401 y 403 bloquean el cambio y no generan consultas protegidas posteriores
         await e.boton(100, 'Iniciar atención').click();
         const indice = e.llamadas.findIndex(([, o]) => o.method === 'PUT');
         assert.equal(e.llamadas.length, indice + 1);
-        assert.equal(e.storage.has('sesion'), status !== 401);
+        assert.equal(e.storage.has('sesion'), false);
+        assert.ok(e.reemplazos.includes('login.html'));
         assert.ok(e.controles(101).every(n => n.disabled));
         assert.match(e.texto('#mensaje-estado-asignacion'), status === 401 ? /sesión expiró/ : /cuenta no está activa/);
     }
