@@ -15,11 +15,12 @@ test('el cargador rechaza rutas libres, URLs externas y parámetros añadidos', 
     assert.equal(e.llamadas.length, 0);
 });
 
-test('la navegación recibe el archivo HTML original como datos', async () => {
+test('la navegación conserva el HTML original y resuelve el recurso del logo', async () => {
     const e = entorno({ usuario: { name: 'Operador de prueba', role: 'operador' } });
     await e.importar('main.js');
     const html = await fs.readFile(new URL('../src/partials/navegacion.html', import.meta.url), 'utf8');
-    assert.equal(e.elemento('#site-nav').innerHTML, html);
+    const logoUrl = new URL('../src/img/rescatevial-logo.png', import.meta.url).href;
+    assert.equal(e.elemento('#site-nav').innerHTML, html.replaceAll('src/img/rescatevial-logo.png', logoUrl));
     assert.match(e.elemento('#site-nav').innerHTML, /<nav/);
 });
 
