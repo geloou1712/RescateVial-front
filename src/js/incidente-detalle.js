@@ -4,9 +4,17 @@ import { api } from './api.js';
 import { crearPanelAsignaciones } from './asignaciones-incidente.js';
 import { crearPanelCierre } from './cierre-incidente.js';
 import { obtenerUsuario } from './sesion.js';
+import { puedeEditarReporte } from './incidente-formulario-datos.js';
 const detalle = document.querySelector('#detalle-incidente');
 const id = new URLSearchParams(window.location.search).get('id');
-const rol = obtenerUsuario()?.role;
+const usuario = obtenerUsuario();
+const rol = usuario?.role;
+const editar = document.querySelector('#editar-reporte');
+const mensajeEdicion = document.querySelector('#mensaje-edicion-reporte');
+if (new URLSearchParams(window.location.search).get('resultado') === 'actualizado') {
+    mensajeEdicion.textContent = 'Reporte actualizado correctamente.';
+    mensajeEdicion.hidden = false;
+}
 const titulo = document.querySelector('#titulo-detalle');
 const descripcion = document.querySelector('#descripcion-detalle');
 const volver = document.querySelector('#volver-incidentes');
@@ -130,6 +138,7 @@ async function mostrarDetalle(incidenteActualizado = null, cargarAsignaciones = 
     selectPrioridad.disabled = true;
     botonPrioridad.disabled = true;
     incidenteActual = null;
+    editar.hidden = true;
     panelCierre.actualizar();
     if (cargarAsignaciones) panelAsignaciones.ocultar();
 
@@ -181,6 +190,8 @@ async function mostrarDetalle(incidenteActualizado = null, cargarAsignaciones = 
         tarjeta.appendChild(aviso);
     }
     detalle.replaceChildren(tarjeta);
+    editar.hidden = !puedeEditarReporte(incidente, usuario);
+    if (!editar.hidden) editar.href = `incidente-formulario.html?${new URLSearchParams({ id: String(incidente.id) })}`;
     configurarPrioridad(incidente);
 
     if (rol === 'operador' && !puedeCambiarPrioridad(incidente)) {
