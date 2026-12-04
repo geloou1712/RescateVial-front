@@ -13,12 +13,17 @@
     <header class="page-header">
       <div class="page-header-text">
         <h1 class="page-title" id="titulo-formulario">Reportar incidente</h1>
-        <p class="page-subtitle">Completa la ubicación y el tipo de incidente vial</p>
+        <p id="descripcion-formulario" class="page-subtitle">Completa la ubicación y el tipo de incidente vial</p>
       </div>
-      <a class="btn btn-secondary btn-pill" href="incidentes.html">Volver a incidentes</a>
+      <a id="volver-formulario-incidente" class="btn btn-secondary btn-pill" href="incidentes.html">Volver a incidentes</a>
     </header>
 
+    <p id="aviso-edicion-reporte" class="status-alert" hidden>
+      Solo puedes corregir tus reportes pendientes. La prioridad, el estado y la fecha se conservan.
+      Si guardas desde dos pestañas, prevalece el último guardado. Revisar datos guardados reemplaza el borrador del formulario.
+    </p>
     <p id="mensaje" class="status-alert" role="status"></p>
+    <button id="revisar-datos-reporte" class="btn btn-secondary btn-pill" type="button" hidden>Revisar datos guardados</button>
 
     <section class="card">
       <form id="formulario-incidente">
@@ -46,7 +51,7 @@
         </div>
 
         <div class="form-actions">
-          <a class="btn btn-secondary btn-pill" href="incidentes.html">Cancelar</a>
+          <a id="cancelar-formulario-incidente" class="btn btn-secondary btn-pill" href="incidentes.html">Cancelar</a>
           <button class="btn btn-accent btn-pill" type="submit" disabled>Registrar reporte</button>
         </div>
       </form>
