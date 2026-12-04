@@ -1,10 +1,12 @@
 import navegacionHtml from '../partials/navegacion.html?raw';
 import { cerrarSesion } from './sesion.js';
 
+const logoUrl = new URL('../img/rescatevial-logo.png', import.meta.url).href;
+
 export function mostrarNavegacion(usuario) {
     const contenedorNav = document.querySelector('#site-nav');
     if (!contenedorNav) return;
-    contenedorNav.innerHTML = navegacionHtml;
+    contenedorNav.innerHTML = navegacionHtml.replaceAll('src/img/rescatevial-logo.png', logoUrl);
     const enlaceIncidentes = document.querySelector(
         '.main-nav a[data-seccion="incidentes"]'
     );
