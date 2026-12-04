@@ -1,27 +1,65 @@
 import './main.js';
-import { obtenerUsuarioPorId } from "./datos.js";
+import { obtenerUsuarioPorId, desactivarUsuario } from './datos.js';
+import { obtenerUsuario } from './sesion.js';
 
-const detalle = document.querySelector("#detalle-usuario");
-const id = new URLSearchParams(window.location.search).get("id");
+const detalle = document.querySelector('#detalle-usuario');
+const id = new URLSearchParams(location.search).get('id');
 
 async function mostrarDetalle() {
-    const usuario = await obtenerUsuarioPorId(id);
-    if (!usuario) {
-        detalle.textContent = "Usuario no encontrado";
+    if (!id) {
+        detalle.textContent = 'Falta el identificador del usuario.';
         return;
     }
-    const campos = { nombre: "Nombre", correo: "Correo", telefono: "Teléfono", rol: "Rol", estado: "Estado" };
+
+    const usuario = await obtenerUsuarioPorId(id);
+
+    if (!usuario) {
+        detalle.textContent = 'Usuario no encontrado.';
+        return;
+    }
+
+    const campos = {
+        nombre: 'Nombre',
+        correo: 'Correo',
+        telefono: 'Teléfono',
+        rol: 'Rol',
+        estado: 'Estado',
+    };
+
     for (const [campo, etiqueta] of Object.entries(campos)) {
-        const linea = document.createElement("p");
-        linea.textContent = `${etiqueta}: ${usuario[campo] || "No registrado"}`;
+        const linea = document.createElement('p');
+        linea.textContent = `${etiqueta}: ${usuario[campo] || 'No registrado'}`;
         detalle.appendChild(linea);
     }
-    const enlaceEditar = document.createElement("a");
-    enlaceEditar.textContent = "Editar";
-    enlaceEditar.href = `usuario-formulario.html?id=${usuario.id}`;
-    detalle.appendChild(enlaceEditar);
+
+    if (obtenerUsuario()?.role !== 'administrador') return;
+
+    const editar = document.createElement('a');
+    editar.href = `usuario-formulario.html?id=${encodeURIComponent(usuario.id)}`;
+    editar.textContent = 'Editar';
+    detalle.appendChild(editar);
+
+    const desactivar = document.createElement('button');
+    desactivar.type = 'button';
+    desactivar.textContent = 'Desactivar usuario';
+
+    desactivar.addEventListener('click', async () => {
+        if (!confirm('¿Deseas desactivar este usuario?')) return;
+
+        desactivar.disabled = true;
+
+        try {
+            await desactivarUsuario(usuario.id);
+            location.href = 'usuarios.html';
+        } catch (error) {
+            detalle.append(` No se pudo desactivar: ${error.message}`);
+            desactivar.disabled = false;
+        }
+    });
+
+    detalle.appendChild(desactivar);
 }
 
-mostrarDetalle().catch(function () {
-    detalle.textContent = "No se pudo cargar el usuario.";
+mostrarDetalle().catch(error => {
+    detalle.textContent = `No se pudo cargar el usuario: ${error.message}`;
 });

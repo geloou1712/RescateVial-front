@@ -16,5 +16,11 @@ export default defineConfig({
     incidentes: resolve(process.cwd(), 'incidentes.html'),
     incidenteDetalle: resolve(process.cwd(), 'incidente-detalle.html'),
     incidenteFormulario: resolve(process.cwd(), 'incidente-formulario.html'),
+    tiposIncidente: resolve(process.cwd(), 'tipos-incidente.html'),
+    tipoIncidenteDetalle: resolve(process.cwd(), 'tipo-incidente-detalle.html'),
+    tipoIncidenteFormulario: resolve(process.cwd(), 'tipo-incidente-formulario.html'),
+    serviciosApoyo: resolve(process.cwd(), 'servicios-apoyo.html'),
+    servicioApoyoDetalle: resolve(process.cwd(), 'servicio-apoyo-detalle.html'),
+    servicioApoyoFormulario: resolve(process.cwd(), 'servicio-apoyo-formulario.html'),
   } } },
 });

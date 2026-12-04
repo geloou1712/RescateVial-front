@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RescateVial | Formulario de servicio</title>
+  <link rel="stylesheet" href="src/css/styles.css">
+</head>
+<body data-seccion="servicios-apoyo">
+  <div id="site-nav"></div>
+
+  <main class="main-workspace">
+    <header class="page-header">
+      <div class="page-header-text">
+        <h1 id="titulo-formulario" class="page-title">Agregar servicio de apoyo</h1>
+        <p class="page-subtitle">Completa los datos del servicio.</p>
+      </div>
+      <a class="btn btn-secondary btn-pill" href="servicios-apoyo.html">
+        Volver a servicios
+      </a>
+    </header>
+
+    <p id="mensaje" class="status-alert" role="status" aria-live="polite"></p>
+
+    <section class="card">
+      <form id="formulario-servicio-apoyo">
+        <div class="form-group">
+          <label class="form-label" for="nombre">Nombre</label>
+          <input
+            class="textbox"
+            id="nombre"
+            name="nombre"
+            type="text"
+            maxlength="100"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="descripcion">Descripción</label>
+          <textarea
+            class="textbox"
+            id="descripcion"
+            name="descripcion"
+            rows="4"
+            required
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="telefono">Teléfono</label>
+          <input
+            class="textbox"
+            id="telefono"
+            name="telefono"
+            type="tel"
+            maxlength="20"
+            required
+          >
+        </div>
+
+        <div class="form-actions">
+          <a class="btn btn-secondary btn-pill" href="servicios-apoyo.html">
+            Cancelar
+          </a>
+          <button class="btn btn-primary btn-pill" id="guardar-servicio" type="submit">
+            Guardar servicio
+          </button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script type="module" src="src/js/servicio-apoyo-formulario.js"></script>
+</body>
+</html>
