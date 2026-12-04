@@ -11,7 +11,7 @@ globalThis[clave] = contextos;
 // El importador solo acepta estos módulos del repositorio, nunca rutas libres.
 const modulos = new Map([
     'api.js', 'datos.js', 'home.js', 'incidente-detalle.js', 'login.js',
-    'incidentes.js',
+    'incidentes.js', 'incidente-formulario.js', 'incidente-formulario-datos.js', 'edicion-incidente-api.js',
     'main.js', 'navegacion.js', 'permisos.js', 'sesion.js',
     'asignaciones-api.js', 'asignaciones-vista.js', 'asignaciones-incidente.js',
     'asignaciones-estados.js', 'cierre-incidente-api.js', 'cierre-incidente.js',

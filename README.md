@@ -16,19 +16,20 @@ Desarrollado con HTML, CSS, JavaScript y Vite.
 | Módulo | Funcionamiento actual |
 | --- | --- |
 | Autenticación | Registro, login y consulta del usuario mediante la API real. |
-| Reportes ciudadanos | Creación, lista de reportes propios y detalle mediante la API; persistencia en PostgreSQL. |
+| Reportes ciudadanos | Creación, lista de propios y detalle por API; edición del dueño PENDIENTE integrada localmente y persistente en PostgreSQL. |
 | Seguimiento del operador | Pendientes, en atención e historial de cerrados; selección y regreso conservados en la URL. Integración local. |
 | Prioridad | Cambio de prioridad publicado y probado desde Vercel contra Render. |
-| Estados de asignación | Iniciar atención, finalizar y cancelar con motivo; integración local con confirmaciones y recuperación ante errores. |
+| Estados de asignación | Iniciar atención, finalizar y cancelar con motivo; confirmaciones y recuperación ante errores. Código integrado en main. |
+| Cierre de incidentes | Finalizar o cancelar sin asignaciones activas; código integrado en main y recorrido verificado localmente. |
 | Usuarios | Lista, detalle, alta y edición con datos de demostración en localStorage. |
 | Unidades | Lista, detalle, alta y edición con datos de demostración en localStorage. |
 
-La consulta y creación de asignaciones están integradas localmente, con selección múltiple y resultados por unidad. La disponibilidad usa PostgreSQL y puede devolver una lista vacía. El contrato de unidades sigue pendiente de revisión con Santiago. El inicio, finalización y cancelación de asignaciones están integrados localmente y probados contra PostgreSQL local aislado. La edición y el cierre o cancelación de incidentes siguen pendientes.
+La consulta y creación de asignaciones están integradas localmente, con selección múltiple y resultados por unidad. La disponibilidad usa PostgreSQL y puede devolver una lista vacía. El contrato de unidades sigue pendiente de revisión con Santiago. El inicio, finalización y cancelación de asignaciones están integrados localmente y probados contra PostgreSQL local aislado. El cierre manual ya está integrado en main. La edición ciudadana de reportes PENDIENTE está implementada y probada en la rama local feature/edicion-incidente; falta su publicación autorizada.
 
 ## Roles y permisos
 
-- Ciudadano: registra incidentes y consulta sus propios reportes.
-- Operador: consulta pendientes, incidentes en atención e historial, y puede modificar la prioridad en los estados permitidos.
+- Ciudadano: registra incidentes, consulta sus propios reportes y puede editar los propios mientras estén PENDIENTE (edición local pendiente de publicación).
+- Operador: consulta pendientes, incidentes en atención e historial; modifica prioridad, gestiona asignaciones y cierra incidentes conforme a sus reglas. No edita los datos ciudadanos del reporte.
 - Administrador: accede a las pantallas de usuarios y consulta incidentes; no modifica su prioridad.
 
 El formulario de reporte está restringido al ciudadano. Los formularios de prioridad y asignación se muestran únicamente al operador. El historial de asignaciones se consulta según los permisos del incidente.
@@ -46,6 +47,7 @@ Las restricciones visuales complementan las validaciones del backend. La API deb
 | Mis reportes / Seguimiento del operador / Incidentes | incidentes.html |
 | Detalle y prioridad | incidente-detalle.html?id=ID |
 | Reportar incidente | incidente-formulario.html |
+| Editar mi reporte pendiente | incidente-formulario.html?id=ID |
 | Usuarios | usuarios.html |
 | Detalle de usuario | usuario-detalle.html?id=ID |
 | Formulario de usuario | usuario-formulario.html |
@@ -171,9 +173,27 @@ no hay reintentos automáticos. El listado se consulta al volver y el historial
 incluye los incidentes finalizados y cancelados.
 
 Se verificaron ambos cierres desde el navegador contra PostgreSQL local aislado,
-su persistencia y la consulta ciudadana. El endpoint de cierre todavía requiere
-publicación del backend. Consulta [el contrato, las pruebas y los límites de
+su persistencia y la consulta ciudadana. El código del cierre está integrado
+en main de ambos repositorios; comprobar las versiones activas de los servicios. Consulta [el contrato, las pruebas y los límites de
 despliegue](docs/cierre-incidente.md).
+
+## Edición ciudadana de reportes: integración local
+
+El ciudadano dueño puede corregir descripción, coordenadas y tipo de sus
+reportes PENDIENTE, incluso si ya tienen prioridad. Se conservan identidad,
+estado, prioridad, fecha y motivos. Otros roles y estados no pueden editar.
+El formulario con `?id=ID` precarga datos y catálogo; sin id mantiene creación.
+
+El guardado usa PUT /api/incidentes/{id}. Ante un conflicto reconsulta el estado;
+ante respuesta perdida conserva el borrador y exige revisar los datos guardados
+antes de otro envío. No hay reintentos automáticos. Dos pestañas pueden guardar:
+prevalece la última edición válida; el backend no ofrece control de versiones.
+
+Se verificaron edición persistente, creación, bloqueo por atención concurrente,
+acceso del operador y móvil contra PostgreSQL local aislado. No se cambió Neon,
+Render, .env.local ni credenciales existentes. La edición requiere publicar el
+backend antes de habilitarla en producción. Consulta [contrato, recuperación y
+pruebas de edición](docs/edicion-incidente.md).
 
 ## Configuración local
 
@@ -203,8 +223,10 @@ npm test
 npm run build
 ```
 
-Verificación local del 3 de diciembre de 2026: 113 pruebas aprobadas y compilación correcta.
+Verificación local del 3 de diciembre de 2026: 141 pruebas aprobadas y compilación correcta.
 
+- `tests/incidente-formulario-datos.test.js`: campos permitidos, coordenadas e identidad para editar.
+- `tests/edicion-incidente.test.js`: precarga, PUT, permisos, conflictos, respuestas perdidas y regresión de creación.
 - `tests/auth.test.js`: sesión, cliente API, navegación y permisos.
 - `tests/prioridad.test.js`: roles, estados, guardado, envíos duplicados y errores.
 - `tests/asignaciones.test.js`: contrato, selección múltiple, resultados parciales, permisos y reconciliación.
@@ -226,7 +248,7 @@ También se verificó manualmente el guardado de prioridad contra el backend loc
 
 En Vercel, configurar `VITE_API_URL` con la URL base pública del backend y volver a desplegar cuando cambie la variable. El backend debe autorizar el origen del frontend mediante CORS.
 
-Prioridad ya está publicada y fue verificada desde Vercel. La creación y consulta de asignaciones y disponibles están integradas en el código; comprobar la versión realmente desplegada antes de usarlas en producción. El PUT de estados de asignación ya está en main del backend y Render (6042b8a). El nuevo PUT de cierre de incidentes sigue siendo local y requiere integrar, desplegar y verificar el backend antes de publicar sus controles. La creación y los cambios de estado ya se probaron con PostgreSQL local aislado; la comprobación en producción requiere coordinación y autorización para los datos de prueba.
+Prioridad ya está publicada y fue verificada desde Vercel. La creación y consulta de asignaciones y disponibles están integradas en el código; comprobar la versión realmente desplegada antes de usarlas en producción. El PUT de estados de asignación ya está en main del backend y Render (6042b8a). El cierre de incidentes ya está integrado en main de ambos repositorios; comprobar el despliegue activo. La edición ciudadana sigue siendo local y requiere integrar, desplegar y verificar el backend antes de publicar sus controles. La creación y los cambios de estado ya se probaron con PostgreSQL local aislado; la comprobación en producción requiere coordinación y autorización para los datos de prueba.
 
 ## Flujo de trabajo
 
