@@ -28,6 +28,10 @@ async function request(method, ruta, datos) {
             contenido?.message ?? contenido?.mensaje ?? 'Error ' + respuesta.status
         );
         error.status = respuesta.status;
+        if (respuesta.status === 403 && !rutasPublicas.has(ruta) &&
+                contenido?.message === 'La cuenta no está activa o su rol cambió') {
+            cerrarSesion();
+        }
         throw error;
     }
     return contenido;

@@ -191,7 +191,7 @@ test('cada página interna carga su módulo y protege su código primero', async
     const registro = await fs.readFile(new URL('registro.html', root), 'utf8');
     for (const rol of ['ciudadano', 'operador', 'administrador']) {
         assert.ok(login.includes(`value="${rol}"`));
-        assert.equal(registro.includes(`value="${rol}"`), rol !== 'administrador');
+        assert.equal(registro.includes(`value="${rol}"`), false);
     }
 });
 
@@ -263,4 +263,33 @@ test('un 409 de prioridad conserva el código, el mensaje y la sesión', async (
 
     assert.equal(e.storage.has('sesion'), true);
     assert.deepEqual(e.reemplazos, []);
+});
+test('un 403 de cuenta o rol revocados cierra sesión y conserva status y message', async () => {
+    const message = 'La cuenta no está activa o su rol cambió';
+    const e = entorno({ usuario: ciudadano, fetch: async () => respuesta(403, { message }) });
+    const { api } = await e.importar('api.js');
+    await assert.rejects(api.get('/api/incidentes'), error => {
+        assert.equal(error.status, 403);
+        assert.equal(error.message, message);
+        return true;
+    });
+    assert.equal(e.storage.has('sesion'), false);
+    assert.deepEqual(e.reemplazos, ['login.html']);
+});
+
+test('403 de permiso, 503 y errores de rutas públicas conservan una sesión existente', async () => {
+    const casos = [
+        { ruta: '/api/usuarios', status: 403, message: 'No tienes permiso para esta acción' },
+        { ruta: '/api/incidentes', status: 503, message: 'No se pudo completar la operación en la base de datos. Intenta de nuevo' },
+        { ruta: '/api/auth/registro', status: 403, message: 'La cuenta no está activa o su rol cambió' },
+        { ruta: '/api/auth/login', status: 403, message: 'La cuenta no está activa o su rol cambió' },
+    ];
+    for (const {ruta,status,message} of casos) {
+        const e = entorno({ usuario: ciudadano, fetch: async () => respuesta(status, {message}) });
+        const antes = e.storage.get('sesion');
+        const {api} = await e.importar('api.js');
+        await assert.rejects(api.get(ruta), error => error.status === status && error.message === message);
+        assert.equal(e.storage.get('sesion'), antes);
+        assert.deepEqual(e.reemplazos, []);
+    }
 });

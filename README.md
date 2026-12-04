@@ -15,7 +15,7 @@ Desarrollado con HTML, CSS, JavaScript y Vite.
 
 | Módulo | Funcionamiento actual |
 | --- | --- |
-| Autenticación | Registro, login y consulta del usuario mediante la API real. |
+| Autenticación | Login y perfil por API; registro exclusivamente ciudadano y cierre por cuenta/rol revocados integrados localmente. |
 | Reportes ciudadanos | Creación, lista de propios y detalle por API; edición del dueño PENDIENTE integrada localmente y persistente en PostgreSQL. |
 | Seguimiento del operador | Pendientes, en atención e historial de cerrados; selección y regreso conservados en la URL. Integración local. |
 | Prioridad | Cambio de prioridad publicado y probado desde Vercel contra Render. |
@@ -24,11 +24,11 @@ Desarrollado con HTML, CSS, JavaScript y Vite.
 | Usuarios | Lista, detalle, alta y edición con datos de demostración en localStorage. |
 | Unidades | Lista, detalle, alta y edición con datos de demostración en localStorage. |
 
-La consulta y creación de asignaciones están integradas localmente, con selección múltiple y resultados por unidad. La disponibilidad usa PostgreSQL y puede devolver una lista vacía. El contrato de unidades sigue pendiente de revisión con Santiago. El inicio, finalización y cancelación de asignaciones están integrados localmente y probados contra PostgreSQL local aislado. El cierre manual ya está integrado en main. La edición ciudadana de reportes PENDIENTE está implementada y probada en la rama local feature/edicion-incidente; falta su publicación autorizada.
+La consulta y creación de asignaciones están integradas localmente, con selección múltiple y resultados por unidad. La disponibilidad usa PostgreSQL y puede devolver una lista vacía. El contrato de unidades sigue pendiente de revisión con Santiago. El inicio, finalización y cancelación de asignaciones están integrados localmente y probados contra PostgreSQL local aislado. El cierre manual ya está integrado en main. La edición ciudadana de reportes PENDIENTE está integrada en main de ambos repositorios; comprobar el despliegue activo. El endurecimiento de registro/cuentas es local y requiere publicación autorizada.
 
 ## Roles y permisos
 
-- Ciudadano: registra incidentes, consulta sus propios reportes y puede editar los propios mientras estén PENDIENTE (edición local pendiente de publicación).
+- Ciudadano: registra incidentes, consulta sus propios reportes y puede editar los propios mientras estén PENDIENTE (código integrado en main; verificar versión publicada).
 - Operador: consulta pendientes, incidentes en atención e historial; modifica prioridad, gestiona asignaciones y cierra incidentes conforme a sus reglas. No edita los datos ciudadanos del reporte.
 - Administrador: accede a las pantallas de usuarios y consulta incidentes; no modifica su prioridad.
 
@@ -195,6 +195,20 @@ Render, .env.local ni credenciales existentes. La edición requiere publicar el
 backend antes de habilitarla en producción. Consulta [contrato, recuperación y
 pruebas de edición](docs/edicion-incidente.md).
 
+## Registro público y seguridad de cuentas: integración local
+
+El registro crea únicamente cuentas ciudadanas: no ofrece elegir rol y envía
+solo name, email, password y role ciudadano constante. El servidor debe rechazar
+roles operativos en esta ruta. Las cuentas de operador y administrador existentes
+conservan sus opciones de login y credenciales; sus altas son administrativas.
+
+Ante 403 protegido con message `La cuenta no está activa o su rol cambió`, el
+cliente cierra sesión y conserva status/message. Un 403 de permisos ordinario,
+un error público o un 503 conservan la sesión. La validación uniforme en backend
+requiere su propia integración y publicación: ocultar el selector no la sustituye.
+
+Consulta [contrato, pruebas y límites de publicación](docs/seguridad-cuentas.md).
+
 ## Configuración local
 
 Requisitos: Node.js 22.15 o posterior, npm y el backend local ejecutándose. Verificado con Node.js 24.22.1.
@@ -223,11 +237,12 @@ npm test
 npm run build
 ```
 
-Verificación local del 3 de diciembre de 2026: 141 pruebas aprobadas y compilación correcta.
+Verificación local del 4 de diciembre de 2026: 153 pruebas aprobadas y compilación correcta.
 
 - `tests/incidente-formulario-datos.test.js`: campos permitidos, coordenadas e identidad para editar.
 - `tests/edicion-incidente.test.js`: precarga, PUT, permisos, conflictos, respuestas perdidas y regresión de creación.
-- `tests/auth.test.js`: sesión, cliente API, navegación y permisos.
+- `tests/auth.test.js`: sesión, revocación explícita de cuenta/rol, cliente API, navegación y permisos.
+- `tests/registro.test.js`: registro ciudadano constante, campos extra, respuesta, doble envío, errores y sesiones existentes.
 - `tests/prioridad.test.js`: roles, estados, guardado, envíos duplicados y errores.
 - `tests/asignaciones.test.js`: contrato, selección múltiple, resultados parciales, permisos y reconciliación.
 - `tests/seguimiento.test.js`: filtros por estado, roles, errores, carga y navegación de lista a detalle y regreso.
@@ -248,7 +263,7 @@ También se verificó manualmente el guardado de prioridad contra el backend loc
 
 En Vercel, configurar `VITE_API_URL` con la URL base pública del backend y volver a desplegar cuando cambie la variable. El backend debe autorizar el origen del frontend mediante CORS.
 
-Prioridad ya está publicada y fue verificada desde Vercel. La creación y consulta de asignaciones y disponibles están integradas en el código; comprobar la versión realmente desplegada antes de usarlas en producción. El PUT de estados de asignación ya está en main del backend y Render (6042b8a). El cierre de incidentes ya está integrado en main de ambos repositorios; comprobar el despliegue activo. La edición ciudadana sigue siendo local y requiere integrar, desplegar y verificar el backend antes de publicar sus controles. La creación y los cambios de estado ya se probaron con PostgreSQL local aislado; la comprobación en producción requiere coordinación y autorización para los datos de prueba.
+Prioridad ya está publicada y fue verificada desde Vercel. La creación y consulta de asignaciones y disponibles están integradas en el código; comprobar la versión realmente desplegada antes de usarlas en producción. El PUT de estados de asignación ya está en main del backend y Render (6042b8a). El cierre de incidentes ya está integrado en main de ambos repositorios; comprobar el despliegue activo. La edición ciudadana está en main de ambos repositorios; verificar la versión realmente desplegada. El registro exclusivamente ciudadano y la validación uniforme de cuentas/roles siguen siendo locales y requieren integrar y publicar el backend. La creación y los cambios de estado ya se probaron con PostgreSQL local aislado; la comprobación en producción requiere coordinación y autorización para los datos de prueba.
 
 ## Flujo de trabajo
 
