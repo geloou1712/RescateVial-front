@@ -1,6 +1,5 @@
 import './main.js';
-import { obtenerUsuarioPorId, desactivarUsuario } from './datos.js';
-import { obtenerUsuario } from './sesion.js';
+import { obtenerUsuarioPorId } from './datos.js';
 
 const detalle = document.querySelector('#detalle-usuario');
 const id = new URLSearchParams(location.search).get('id');
@@ -32,32 +31,9 @@ async function mostrarDetalle() {
         detalle.appendChild(linea);
     }
 
-    if (obtenerUsuario()?.role !== 'administrador') return;
-
-    const editar = document.createElement('a');
-    editar.href = `usuario-formulario.html?id=${encodeURIComponent(usuario.id)}`;
-    editar.textContent = 'Editar';
-    detalle.appendChild(editar);
-
-    const desactivar = document.createElement('button');
-    desactivar.type = 'button';
-    desactivar.textContent = 'Desactivar usuario';
-
-    desactivar.addEventListener('click', async () => {
-        if (!confirm('¿Deseas desactivar este usuario?')) return;
-
-        desactivar.disabled = true;
-
-        try {
-            await desactivarUsuario(usuario.id);
-            location.href = 'usuarios.html';
-        } catch (error) {
-            detalle.append(` No se pudo desactivar: ${error.message}`);
-            desactivar.disabled = false;
-        }
-    });
-
-    detalle.appendChild(desactivar);
+    const aviso = document.createElement('p');
+    aviso.textContent = 'La edición y desactivación de usuarios aún no están disponibles.';
+    detalle.appendChild(aviso);
 }
 
 mostrarDetalle().catch(error => {

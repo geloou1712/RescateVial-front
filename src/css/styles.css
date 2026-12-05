@@ -1943,11 +1943,12 @@ body[data-seccion] > main {
   .tabla-incidentes tbody tr td:nth-child(5)::before { content: "Detalle"; }
 
   .tabla-unidades tbody tr td:nth-child(1)::before { content: "Código"; }
-  .tabla-unidades tbody tr td:nth-child(2)::before { content: "Tipo"; }
-  .tabla-unidades tbody tr td:nth-child(3)::before { content: "Ubicación"; }
-  .tabla-unidades tbody tr td:nth-child(4)::before { content: "Disponibilidad"; }
-  .tabla-unidades tbody tr td:nth-child(5)::before { content: "Estado"; }
-  .tabla-unidades tbody tr td:nth-child(6)::before { content: "Detalle"; }
+  .tabla-unidades tbody tr td:nth-child(2)::before { content: "Unidad"; }
+  .tabla-unidades tbody tr td:nth-child(3)::before { content: "Tipo"; }
+  .tabla-unidades tbody tr td:nth-child(4)::before { content: "Servicio"; }
+  .tabla-unidades tbody tr td:nth-child(5)::before { content: "Ubicación"; }
+  .tabla-unidades tbody tr td:nth-child(6)::before { content: "Estado"; }
+  .tabla-unidades tbody tr td:nth-child(7)::before { content: "Detalle"; }
 
   .page-header {
     align-items: stretch;

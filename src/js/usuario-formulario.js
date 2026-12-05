@@ -1,8 +1,6 @@
 import './main.js';
 import {
-    obtenerUsuarioPorId,
     agregarUsuario,
-    actualizarUsuario,
 } from './datos.js';
 
 const formulario = document.querySelector('form');
@@ -13,22 +11,11 @@ const campos = ['nombre', 'correo', 'telefono', 'rol', 'estado'];
 
 async function cargarUsuario() {
     if (!id) return;
-
-    const usuario = await obtenerUsuarioPorId(id);
-
-    if (!usuario) {
-        mensaje.textContent = 'Usuario no encontrado.';
-        botonGuardar.disabled = true;
-        return;
-    }
-
-    for (const campo of campos) {
-        formulario.elements[campo].value = usuario[campo] ?? '';
-    }
-
-    const password = formulario.elements.password;
-    password.required = false;
-    password.placeholder = 'Déjala vacía para conservar la contraseña actual';
+    mensaje.textContent = 'La edición de usuarios aún no está disponible en la API.';
+    botonGuardar.disabled = true;
+    formulario.querySelectorAll('input, select').forEach(control => {
+        control.disabled = true;
+    });
 }
 
 formulario.addEventListener('submit', async evento => {
@@ -59,11 +46,7 @@ formulario.addEventListener('submit', async evento => {
     botonGuardar.disabled = true;
 
     try {
-        if (id) {
-            await actualizarUsuario(id, datos);
-        } else {
-            await agregarUsuario(datos);
-        }
+        await agregarUsuario(datos);
 
         location.href = 'usuarios.html';
     } catch (error) {

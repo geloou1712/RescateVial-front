@@ -69,6 +69,17 @@ test('las URL directas de usuarios rechazan ciudadano y operador', async () => {
     }
 });
 
+test('ciudadano, operador y administrador pueden consultar unidades y abrir su formulario', async () => {
+    for (const rol of ['ciudadano', 'operador', 'administrador']) {
+        for (const ruta of ['unidades.html', 'unidad-detalle.html?id=1', 'unidad-formulario.html']) {
+            const e = entorno({ usuario: { ...ciudadano, role: rol }, ruta });
+            await e.importar('main.js');
+            assert.deepEqual(e.reemplazos, [], `${rol} debe poder abrir ${ruta}`);
+            assert.equal(e.sandbox.document.body.hidden, false);
+        }
+    }
+});
+
 test('los enlaces y las tarjetas de usuarios se ocultan según el rol', async () => {
     for (const usuario of [ciudadano, administrador]) {
         const e = entorno({ usuario });

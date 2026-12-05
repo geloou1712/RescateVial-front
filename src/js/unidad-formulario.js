@@ -3,12 +3,20 @@ import {
     agregarUnidad,
     actualizarUnidad,
     obtenerUnidadPorId,
+    obtenerServiciosApoyo,
+    obtenerTiposUnidad,
 } from './datos.js';
+import { obtenerUsuario } from './sesion.js';
+import { prepararDatosUnidad } from './unidad-formulario-datos.js';
 
 const formulario = document.querySelector('#formulario-unidad');
 const botonGuardar = formulario.querySelector('[type="submit"]');
 const parametros = new URLSearchParams(location.search);
 const id = parametros.get('id');
+const campos = [
+    'nombre', 'codigoUnidad', 'tipoUnidadId', 'servicioApoyoId', 'estado',
+    'capacidad', 'placas', 'marca', 'modelo', 'latitud', 'longitud',
+];
 
 function mostrarError(texto) {
     let mensaje = document.querySelector('#mensaje-unidad');
@@ -23,7 +31,46 @@ function mostrarError(texto) {
     mensaje.textContent = texto;
 }
 
+function agregarOpciones(selector, registros, textoVacio) {
+    const control = formulario.elements.namedItem(selector);
+    control.replaceChildren(new Option(textoVacio, ''));
+
+    for (const registro of registros) {
+        const opcion = new Option(registro.nombre, String(registro.id));
+        control.appendChild(opcion);
+    }
+}
+
+async function cargarCatalogos() {
+    const [tipos, servicios] = await Promise.all([
+        obtenerTiposUnidad(),
+        obtenerServiciosApoyo(),
+    ]);
+    agregarOpciones('tipoUnidadId', tipos, 'Selecciona un tipo');
+    agregarOpciones(
+        'servicioApoyoId',
+        servicios.filter(servicio => servicio.activo !== false),
+        'Selecciona un servicio activo'
+    );
+
+    if (tipos.length === 0 || servicios.every(servicio => servicio.activo === false)) {
+        throw new Error('No hay tipos o servicios activos para registrar la unidad.');
+    }
+}
+
 async function prepararFormulario() {
+    const usuarioEsAdmin = obtenerUsuario()?.role === 'administrador';
+
+    if (!usuarioEsAdmin) {
+        mostrarError('Puedes consultar esta página, pero solo un administrador puede guardar cambios.');
+        formulario.querySelectorAll('input, select, button[type="submit"]').forEach(control => {
+            control.disabled = true;
+        });
+        return;
+    }
+
+    await cargarCatalogos();
+
     if (!id) return;
 
     const unidad = await obtenerUnidadPorId(id);
@@ -35,39 +82,23 @@ async function prepararFormulario() {
     }
 
     document.querySelector('#titulo-formulario').textContent = 'Editar unidad';
-
-    for (const campo of [
-        'codigo_unidad',
-        'tipo_unidad',
-        'placas',
-        'marca',
-        'modelo',
-        'capacidad',
-        'ubicacion_actual',
-        'disponibilidad',
-        'estado',
-    ]) {
-        if (formulario.elements[campo]) {
-            formulario.elements[campo].value = unidad[campo] ?? '';
-        }
+    for (const campo of campos) {
+        const control = formulario.elements.namedItem(campo);
+        if (control) control.value = unidad[campo] ?? '';
     }
 }
 
 formulario.addEventListener('submit', async evento => {
     evento.preventDefault();
+    mostrarError('');
 
-    const datos = Object.fromEntries(
-        new FormData(formulario).entries()
-    );
-
-    for (const campo of Object.keys(datos)) {
-        datos[campo] = datos[campo].trim();
-    }
-
-    datos.capacidad = Number(datos.capacidad);
-
-    if (!Number.isFinite(datos.capacidad) || datos.capacidad < 1) {
-        mostrarError('La capacidad debe ser un número mayor que cero.');
+    let datos;
+    try {
+        datos = prepararDatosUnidad(Object.fromEntries(
+            campos.map(campo => [campo, formulario.elements.namedItem(campo).value])
+        ));
+    } catch (error) {
+        mostrarError(error.message);
         return;
     }
 
@@ -88,6 +119,6 @@ formulario.addEventListener('submit', async evento => {
 });
 
 prepararFormulario().catch(error => {
-    mostrarError(`No se pudo cargar la unidad: ${error.message}`);
+    mostrarError(`No se pudo preparar el formulario: ${error.message}`);
     botonGuardar.disabled = true;
 });

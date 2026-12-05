@@ -35,12 +35,19 @@ export function configurarFormularioCatalogo({
         evento.preventDefault();
         mostrarMensaje('');
 
-        const datos = Object.fromEntries(
-            campos.map(campo => [
-                campo,
-                formulario.elements.namedItem(campo)?.value.trim() ?? '',
-            ])
-        );
+        const datos = Object.fromEntries(campos.map(campo => {
+            const valor = formulario.elements.namedItem(campo)?.value.trim() ?? '';
+            if (['latitud', 'longitud', 'capacidadAtencion'].includes(campo)) {
+                return [campo, valor === '' ? null : Number(valor)];
+            }
+            if (campo === 'activo') return [campo, valor === 'true'];
+            return [campo, valor];
+        }));
+
+        if ((datos.latitud == null) !== (datos.longitud == null)) {
+            mostrarMensaje('Captura latitud y longitud juntas, o deja ambas vacías.');
+            return;
+        }
 
         if (!datos.nombre) {
             mostrarMensaje('El nombre es obligatorio.');

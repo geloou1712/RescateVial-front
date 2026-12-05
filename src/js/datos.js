@@ -11,16 +11,16 @@ export async function agregarUsuario(datos) {
     return api.post('/api/usuarios', datos);
 }
 
-export async function actualizarUsuario(id, datos) {
-    return api.put(`/api/usuarios/${encodeURIComponent(id)}`, datos);
-}
-
-export async function desactivarUsuario(id) {
-    return api.delete(`/api/usuarios/${encodeURIComponent(id)}`);
-}
-
 export async function obtenerUnidades() {
     return api.get('/api/unidades');
+}
+
+export async function obtenerTiposUnidad() {
+    return api.get('/api/tipos-unidad');
+}
+
+export async function obtenerServiciosApoyo() {
+    return api.get('/api/servicios-apoyo');
 }
 
 export async function obtenerUnidadPorId(id) {
